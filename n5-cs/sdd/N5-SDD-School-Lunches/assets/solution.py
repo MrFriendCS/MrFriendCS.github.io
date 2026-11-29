@@ -12,13 +12,13 @@ print("School Lunches")
 print("--------------")
 
 # Get the costs of 5 lunches from the user
-print("Enter to cost of:")
+print("Enter the cost:")
 
 # Blank line
 print()
 
 for day in range(5):
-    lunch = float(input("Day " + str(day + 1) + ": £"))
+    lunch = float(input("  Day " + str(day + 1) + ": £"))
     costs[day] = lunch
 
 # Calculate the total

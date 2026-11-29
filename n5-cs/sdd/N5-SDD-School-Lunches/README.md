@@ -3,7 +3,7 @@
 
 ## Introduction
 
-To help people budget, an app is need to help calculate the cost of five school 
+To help people budget, an app is need to help calculate the cost of five school lunches.
 
 
 ## Task
@@ -43,13 +43,13 @@ SEND "The total cost is: £" & total TO DISPLAY
 School Lunches
 --------------
 
-Enter to cost of:
+Enter the cost:
 
-Day 1: £2.60
-Day 2: £2.40
-Day 3: £3.00
-Day 4: £1.44
-Day 5: £2.50
+  Day 1: £2.60
+  Day 2: £2.40
+  Day 3: £3.00
+  Day 4: £1.44
+  Day 5: £2.50
 
 The total cost is: £11.94
 ==============
