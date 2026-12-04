@@ -3,7 +3,7 @@
 
 ## Introduction
 
-To help people budget, an app is need to help calculate the cost of five school lunches.
+To help people budget, an app is needed to help calculate the cost of five school lunches.
 
 
 ## Task
