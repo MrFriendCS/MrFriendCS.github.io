@@ -26,7 +26,7 @@ The scores the user enters will be stored for later use.
 
 4. Ensure the code is readable by using:
 
-   1. Meanigful identifiers.
+   1. Meaningful identifiers.
    2. Internal commentary.
    3. Whitespace.
 
