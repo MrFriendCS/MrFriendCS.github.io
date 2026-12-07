@@ -27,7 +27,7 @@ for index in range(len(scores)):
         
         # Display error message
         print()
-        print("  Only score from 0 to 100 are valid")
+        print("  Only scores from 0 to 100 are valid")
         
         # Get score from keyboard
         score = int(input("  Test " + str(index + 1) +": "))
@@ -50,7 +50,7 @@ for index in range(len(scores)):
     total = total + scores[index]
 
 # Calculate average
-average = total / 3
+average = total / len(scores)
 
 # Round average to 0 dp
 average = round(average)
