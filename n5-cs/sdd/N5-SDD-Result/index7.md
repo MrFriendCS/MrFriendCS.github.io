@@ -31,6 +31,11 @@ The scores the user enters will be stored for later use.
    3. Whitespace.
 
 
+## Design (Structure diagram)
+
+![Structure Diagram](assets/sd7.png)
+
+
 ## User experience
 
 Below is an example of the user experience.
@@ -57,7 +62,3 @@ Results
   Grade: A
 ============
 ```
-
-
-## Structure Diagram
-![Structure Diagram](assets/sd7.png)
