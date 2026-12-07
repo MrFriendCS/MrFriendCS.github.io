@@ -578,7 +578,7 @@
             <mxPoint x="620" y="160" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="nQaSH5ZJLGZen89Ir8Ug-2" value="Averaged&lt;br&gt;Test Result" style="rounded=0;whiteSpace=wrap;html=1;" parent="nQaSH5ZJLGZen89Ir8Ug-1" vertex="1">
+        <mxCell id="nQaSH5ZJLGZen89Ir8Ug-2" value="Average&lt;br&gt;Tests Result" style="rounded=0;whiteSpace=wrap;html=1;" parent="nQaSH5ZJLGZen89Ir8Ug-1" vertex="1">
           <mxGeometry x="560" y="80" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="nQaSH5ZJLGZen89Ir8Ug-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;endArrow=none;endFill=0;" parent="nQaSH5ZJLGZen89Ir8Ug-1" source="nQaSH5ZJLGZen89Ir8Ug-5" edge="1">
@@ -659,7 +659,7 @@
             <mxPoint x="620" y="160" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="XwCg-8jbipV7RRRudUau-2" value="Test Results" style="rounded=0;whiteSpace=wrap;html=1;" parent="XwCg-8jbipV7RRRudUau-1" vertex="1">
+        <mxCell id="XwCg-8jbipV7RRRudUau-2" value="Average&lt;div&gt;Tests Result&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="XwCg-8jbipV7RRRudUau-1" vertex="1">
           <mxGeometry x="560" y="80" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="XwCg-8jbipV7RRRudUau-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;endArrow=none;endFill=0;" parent="XwCg-8jbipV7RRRudUau-1" source="XwCg-8jbipV7RRRudUau-4" edge="1">
@@ -667,7 +667,7 @@
             <mxPoint x="380.3103448275863" y="160" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="XwCg-8jbipV7RRRudUau-4" value="Initialise variables&lt;br&gt;and data structures" style="rounded=0;whiteSpace=wrap;html=1;" parent="XwCg-8jbipV7RRRudUau-1" vertex="1">
+        <mxCell id="XwCg-8jbipV7RRRudUau-4" value="Initialise variables&lt;br&gt;and data structure" style="rounded=0;whiteSpace=wrap;html=1;" parent="XwCg-8jbipV7RRRudUau-1" vertex="1">
           <mxGeometry x="320" y="200" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="dHE77VYQBTrOxiym9AnF-3" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=none;endFill=0;" edge="1" parent="XwCg-8jbipV7RRRudUau-1" source="XwCg-8jbipV7RRRudUau-6" target="XwCg-8jbipV7RRRudUau-39">
