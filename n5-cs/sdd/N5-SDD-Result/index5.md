@@ -1,4 +1,4 @@
-# Test Result Part 4
+# N5 SDD - Result Part 5
 
 
 ## Introduction
@@ -7,7 +7,7 @@ A user wants an automatic grading system that will classify a test score using t
 Only scores from ***0*** to ***100*** are acceptable.
 
 | Mark    | Grade |
-| ----    | :---: |
+| :--:    | :---: |
 | 70+     | A |
 | 60 - 69 | B |
 | 50 - 59 | C |
@@ -28,7 +28,7 @@ The grades are to be stored so they can be used later.
 
 ### Top level design (Structure diagram)
 
-![Structure Diagram](assets/sd4.png)
+![Structure Diagram](assets/sd5.png)
 
 
 ### Example user interface

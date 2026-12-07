@@ -1,4 +1,4 @@
-# Test Result v5
+# N5 SDD - Result Part 6
 
 
 ## Introduction
@@ -7,13 +7,13 @@ A user wants an automatic grading system that will find the average of 3 scores,
 
 The scores the user enters will be stored for later use.
 
-| Mark | Grade |
-| --- | :---: |
-| 70+ | A |
+| Mark    | Grade |
+| :--:    | :---: |
+| 70+     | A |
 | 60 - 69 | B |
 | 50 - 59 | C |
 | 40 - 49 | D |
-| 0 - 39 | No Award |
+| 0 - 39  | No Award |
 
 
 ## Tasks
