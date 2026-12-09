@@ -65,57 +65,60 @@ Sort the results alphabetically for both forename and surname.
     ```
 
 {:start="6"}
-6. Display all the records in the `Gift` table if the gift is a `LEGO Technic Lamborghini`.
+6. Create a query to show just the new record.
 
-7. Child 98 has been very nice and will get an extra gift.
+7. Display all the records in the `Gift` table if the gift is a `LEGO Technic Lamborghini`.
+
+8. Child 98 has been very nice and will get an extra gift.
 Add the following details to the `Gift` table:
 
     ```
     401,98,20
     ```
 
-{:start="8"}
-8. Create a query to show just the new record.
+{:start="9"}
+9. Create a query to show just the new record.
 
-9. Child 172 has been very naughty.
+10. Child 172 has been very naughty.
 Change their `nice` status in the `Child` table.
 
-10. Create a query to show the record has been changed.
+11. Create a query to show the record has been changed.
 
-11. Child 172 will no longer be getting their original gifts.
+12. Child 172 will no longer be getting their original gifts.
 Change all of their gifts to a `Lump of coal`.
 
-12. Create a query to show all the records that have changed.
+13. Create a query to show all the records that have changed.
 
-13. Display the child ID, forename, and surname of everyone who will receive a `Chad Valley Wooden Pizza` from Santa.
+14. Display the child ID, forename, and surname of everyone who will receive a `Chad Valley Wooden Pizza` from Santa.
 Sort the child ID from largest to smallest.
 
-14. Display the ID and forename of everyone who shares your surname.  Order the names alphbetically.
+15. Display the ID and forename of everyone who shares your surname.  Order the names alphbetically.
 
-15. Display the child ID, forename, gift, and gift ID everyone who shares your surname.
+16. Display the child ID, forename, gift, and gift ID everyone who shares your surname.
 Order the names alphbetically.
 
-16. When the elves aren't looking, change your presents in the `Gift` table to something you want.
+17. When the elves aren't looking, change your presents in the `Gift` table to something you want.
 
-17. Without getting caught, make sure there are at least three presents for yourself in the `Gift` table.
+18. Without getting caught, make sure there are at least three presents for yourself in the `Gift` table.
 Don't steal somebody else's!
 
-18. Create a query to show all your details from all the tables.
+19. Create a query to show all your details from all the tables.
 Toys are to be sorted from most to least expensive.
 
-19. The elves want a delivery list for Santa.
+20. The elves want a delivery list for Santa.
 It is to be sorted alphabetically by surname and then forename.
 The elves are insistent that ***only*** nice children are to appear on this list.
 Naughty children will be on their own 'special' list.
 An example of the output is shown below:
 
-    | childId | firstName | lastName   | name |
-    | ------- | --------  | -------    | ---- |
-    | 173     | David     | Best       | Marbles |
-    | 7       | Bianca    | Brotherton | Playdoh |
-    | 91      | Billy     | Brotherton | Maths set |
+    | childId | firstName | lastName   | name      | nice |
+    | ------- | --------  | -------    | ----      | ---- |
+    | 173     | David     | Best       | Marbles   | 1 |
+    | 7       | Bianca    | Brotherton | Playdoh   | 1 |
+    | 91      | Billy     | Brotherton | Maths set | 1 |
+    | ...     |           |            |           | |
 
-{:start="20"}
-20. Add an additional filter to the previous query so that it only shows what will be delivered to you.
+{:start="22"}
+22. Add an additional filter to the previous query so that it only shows what will be delivered to you.
 Another query might be required to make this work as you expect!
 If it is, include that SQL as well.
