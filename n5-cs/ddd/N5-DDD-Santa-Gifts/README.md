@@ -61,7 +61,7 @@ Sort the results alphabetically for both forename and surname.
 5. Add a new toy to the `Toy` table:
 
     ```
-    20,"PS5 - 1TB",569.99
+    20,"PS5 - 1 TB",569.99
     ```
 
 {:start="6"}

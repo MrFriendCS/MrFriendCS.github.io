@@ -30,7 +30,7 @@ SELECT *
 
 -- Task 5 - Extra gift
 INSERT INTO Gift
-    VALUES(401,98,"PS5",479.00);
+    VALUES(401,98,"PS5 - 1 TB",569.99);
 
 
 -- Task 6 - Show new record
