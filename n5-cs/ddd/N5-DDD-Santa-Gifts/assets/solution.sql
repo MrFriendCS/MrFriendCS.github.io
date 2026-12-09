@@ -126,12 +126,7 @@ INSERT INTO Gift
 
 
 -- Task 19 - Show modified and new records (childID will be different)
-SELECT Child.childID,
-       firstName,
-       lastName,
-       name,
-       cost,
-       nice
+SELECT *
     FROM Child,
          Gift,
          Toy
