@@ -89,7 +89,7 @@ SELECT Child.childID,
     FROM Child, Gift, Toy
     WHERE Child.childID = Gift.childID
       AND Gift.toyID = Toy.toyID
-      AND item = "Chad Valley Wooden Pizza"
+      AND name = "Chad Valley Wooden Pizza"
     ORDER BY Child.childID DESC;
 
 
@@ -117,25 +117,27 @@ SELECT Child.childID,
 -- Task 17 - Change own gifts (childID will be different)
 UPDATE Gift
     SET toyID = 20
-    WHERE childID = 19;
+    WHERE childID = 171;
 
 
 -- Task 18 - Add Own Gift (childID will be different)
 INSERT INTO Gift
-    VALUES (402,19,20);
+    VALUES (402,171,20);
 
 
 -- Task 19 - Show modified and new records (childID will be different)
 SELECT Child.childID,
        firstName,
+       lastName,
        name,
-       cost
+       cost,
+       nice
     FROM Child,
          Gift,
          Toy
     WHERE Child.childID = Gift.childID
       AND Gift.toyID = Toy.toyID
-      AND Child.childID = 19
+      AND Child.childID = 171
     ORDER BY cost DESC;
 
 
@@ -158,7 +160,7 @@ SELECT Child.childID,
 -- Task 21 - On Santa's Delivery List
 UPDATE Child
     SET nice = TRUE
-    WHERE childID = 19;
+    WHERE childID = 171;
 
 SELECT Child.childID,
        firstName,
@@ -166,7 +168,9 @@ SELECT Child.childID,
        name,
        nice
     FROM Child,
-         Gift
+         Gift,
+         Toy
     WHERE Child.childID = Gift.childID
+      AND Gift.toyID = Toy.toyID
       AND nice = TRUE
-      AND Child.childID = 19;
+      AND Child.childID = 171;

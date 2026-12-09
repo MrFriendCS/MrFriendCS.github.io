@@ -67,7 +67,7 @@ Sort the results alphabetically for both forename and surname.
 {:start="6"}
 6. Create a query to show just the new record.
 
-7. Display all the records in the `Gift` table if the gift is a `LEGO Technic Lamborghini`.
+7. Display all the records in the `Gift` and `Toy` tables if the gift is a `LEGO Technic Lamborghini`.
 
 8. Child 98 has been very nice and will get an extra gift.
 Add the following details to the `Gift` table:
