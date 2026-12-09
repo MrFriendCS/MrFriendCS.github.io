@@ -103,8 +103,11 @@ def getPhone(percentMobile: int=50) -> str:
         phoneNo = phoneNo + str(random.randint(0, 9))
         
     if random.randint(1, 100) < percentMobile:
+        
         phoneNo = "07" + phoneNo
+        
     else:
+        
         phoneNo = "01" + phoneNo
     
     return phoneNo
@@ -234,8 +237,11 @@ def getVRN() -> str:
     
     # Add DVLA memory tag
     for counter in range(2):
+        
         regLetter = "I"  # Reset
+        
         while regLetter in notUsed:
+            
             regLetter = chr(random.randint(65, 89))
         
         vehReg = vehReg + regLetter
@@ -244,11 +250,15 @@ def getVRN() -> str:
     regYear = random.randint(2, 20)
     
     if bool(random.randint(0, 1)):
+        
         regYear = regYear + 50
         
     if regYear < 10:
+        
         vehReg = vehReg + "0" + str(regYear) + " "
-    else:            
+        
+    else:
+        
         vehReg = vehReg + str(regYear) + " "
     
     # Add 3 random letters

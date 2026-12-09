@@ -7,6 +7,14 @@ import sqlite3
 
 
 def childTable():
+    
+    # Create a connection to a database
+    # Creates a new database file, if it doesn’t exist
+    conn = sqlite3.connect('../Santa.db')
+
+    # Create a database cursor
+    cursor = conn.cursor()
+
 
     def dropTable():
         
@@ -20,6 +28,13 @@ def childTable():
 
 
     def createTable():
+    
+        # Create a connection to a database
+        # Creates a new database file, if it doesn’t exist
+        conn = sqlite3.connect('../Santa.db')
+
+        # Create a database cursor
+        cursor = conn.cursor()
         
         # SQL query
         createTable = '''CREATE TABLE Child (
@@ -35,6 +50,13 @@ def childTable():
 
 
     def insertData():
+    
+        # Create a connection to a database
+        # Creates a new database file, if it doesn’t exist
+        conn = sqlite3.connect('../Santa.db')
+
+        # Create a database cursor
+        cursor = conn.cursor()
         
         line = ''
         data = []
@@ -82,9 +104,20 @@ def childTable():
     dropTable()
     createTable()
     insertData()
+    
+    # Close the connection to the database
+    conn.close()
 
 
 def toyTable():
+    
+    # Create a connection to a database
+    # Creates a new database file, if it doesn’t exist
+    conn = sqlite3.connect('../Santa.db')
+
+    # Create a database cursor
+    cursor = conn.cursor()
+    
 
     def dropTable():
         
@@ -154,9 +187,20 @@ def toyTable():
     dropTable()
     createTable()
     insertData()
+    
+    # Close the connection to the database
+    conn.close()
 
 
 def giftTable():
+    
+    # Create a connection to a database
+    # Creates a new database file, if it doesn’t exist
+    conn = sqlite3.connect('../Santa.db')
+
+    # Create a database cursor
+    cursor = conn.cursor()
+    
 
     def dropTable():
         
@@ -230,9 +274,20 @@ def giftTable():
     dropTable()
     createTable()
     insertData()
+    
+    # Close the connection to the database
+    conn.close()
 
 
 def errorCheck():
+    
+    # Create a connection to a database
+    # Creates a new database file, if it doesn’t exist
+    conn = sqlite3.connect('../Santa.db')
+
+    # Create a database cursor
+    cursor = conn.cursor()
+    
     """Check that only one of each 'naughty' pupil exists."""
            
     selectNames = '''SELECT firstName, lastName, COUNT(*) AS Pupils
@@ -257,40 +312,35 @@ def errorCheck():
     
     if rows == 0:
         print("\tNo duplicate names found.")
-
+    
+    # Close the connection to the database
+    conn.close()
 
 
 #
 # Main program
 #
 
-# Create a connection to a database
-# Creates a new database file, if it doesn’t exist
-conn = sqlite3.connect('../Santa.db')
+def main() -> None:
 
-# Create a database cursor
-cursor = conn.cursor()
+    # Child table
+    print("1. Child table")
+    childTable()
 
+    # Toy table
+    print("2. Toy table")
+    toyTable()
 
-# Child table
-print("1. Child table")
-childTable()
+    # Gift table
+    print("3. Gift table")
+    giftTable()
 
-
-# Toy table
-print("2. Toy table")
-toyTable()
-
-
-# Gift table
-print("3. Gift table")
-giftTable()
+    # Check for errors
+    print("4. Check for errors")
+    errorCheck()
 
 
-# Check for errors
-print("4. Check for errors")
-errorCheck()
-
-
-# Close the connection to the database
-conn.close()
+# Call main()
+if __name__ == "__main__":
+    
+    main()

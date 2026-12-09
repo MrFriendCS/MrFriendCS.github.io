@@ -44,14 +44,14 @@ def getNaughtyList():
     """Read in forenames and surnames of naughty children."""
     
     # Initialise local variables
-    naughtyList = []
+    naughtyList: list[list[str]] = []
     
     if school:
         location = start1 + folder2
     else:
         location = start2 + folder2
         
-    file = open(location + "pupilList.csv", "r")
+    file = open(location + "pupilList.csv", "r", encoding="utf-8")
     
     line = file.readline()  # ignore header
     line = file.readline()
@@ -70,7 +70,7 @@ def getNaughtyList():
     return naughtyList
 
 
-def createChildData(count, naughtyList):
+def createChildData(count: int=0, naughtyList: list[list[str]]=[]) -> list[Child]:
     """Create the data for the child table,
     apart from nice as all children are nice."""
     
@@ -118,8 +118,12 @@ def createChildData(count, naughtyList):
                 
                     validName = True
         
+        # Assign child to array of records
         children[index].first = forename
         children[index].last = surname
+        
+        # Reset flag
+        validName = False
      
     return children
 
@@ -231,10 +235,10 @@ def naughtyKids(children, gifts, naughtyList):
 def writeChildCSV(children):
     """Create CSV file for data."""
     
-    file = open("../CSV/Child.csv", "w")
+    file = open("../CSV/Child.csv", "w", encoding="utf-8")
     
     # Headers
-    file.write("childID,firstName,lastName,nice\n")
+    file.write("childID, firstName, lastName, nice\n")
 
     # Loop for each child
     for child in children:
@@ -250,10 +254,10 @@ def writeChildCSV(children):
 def writeGiftCSV(gifts):
     """Create CSV file for data."""
     
-    file = open("../CSV/Gift.csv", "w")
+    file = open("../CSV/Gift.csv", "w", encoding="utf-8")
     
     # Headers
-    file.write("giftID,childID,toyID\n")
+    file.write("giftID, childID, toyID\n")
     
     # Loop for each gift
     for gift in gifts:
@@ -301,6 +305,6 @@ def main():
 
 
 # Call main()
-main()
-
-
+if __name__ == "__main__":
+    
+    main()

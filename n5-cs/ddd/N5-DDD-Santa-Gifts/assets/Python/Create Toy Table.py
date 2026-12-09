@@ -3,8 +3,8 @@
 # Date: 15 Dec 2025
 
 # Files
-fileIn = open("../CSV/ToyList.csv", "r")
-fileOut = open("../SQL/Toy.sql", "w")
+fileIn = open("../CSV/Toy.csv", "r", encoding="utf-8")
+fileOut = open("../SQL/Toy.sql", "w", encoding="utf-8")
 
 
 # Create Table
