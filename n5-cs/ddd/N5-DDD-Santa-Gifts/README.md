@@ -118,7 +118,7 @@ An example of the output is shown below:
     | 91      | Billy     | Brotherton | Maths set | 1 |
     | ...     |           |            |           | |
 
-{:start="22"}
-22. Add an additional filter to the previous query so that it only shows what will be delivered to you.
+{:start="21"}
+21. Add an additional filter to the previous query so that it only shows what will be delivered to you.
 Another query might be required to make this work as you expect!
 If it is, include that SQL as well.

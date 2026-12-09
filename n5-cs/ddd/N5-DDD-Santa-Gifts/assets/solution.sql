@@ -1,156 +1,165 @@
 /*
 Title: N5 DDD Santa Gifts
 Author: Mr Friend
-Date: 12 Dec 2024
+Date: 9 Dec 2026
 */
 
--- Task 1 - All Child table data
+-- Task 1 - All Toy table data
+SELECT *
+    FROM Toy;
+
+
+-- Task 2 - All Child table data
 SELECT *
     FROM Child;
 
 
--- Task 2 - Nice children
-SELECT firstName, lastName
+-- Task 3 - Nice children
+SELECT firstName,
+       lastName
     FROM Child
     WHERE nice = TRUE
     ORDER BY firstName ASC, 
              lastName ASC;
 
 
--- Task 3 - All Gift table data
+-- Task 4 - All Gift table data
 SELECT *
     FROM Gift;
 
 
--- Task 4 - Gift table data
+-- Task 5 - New toy
+INSERT INTO Toy
+    VALUES(20,"PS5 - 1 TB",569.99);
+
+
+-- Task 6 - Show new record
+SELECT *
+    FROM Toy
+    WHERE toyID = 20;
+
+
+-- Task 7 - Gift table data
 SELECT *
     FROM Gift
     WHERE item = "LEGO Technic Lamborghini";
 
 
--- Task 5 - Extra gift
+-- Task 8 - Extra gift
 INSERT INTO Gift
-    VALUES(401,98,"PS5 - 1 TB",569.99);
+    VALUES(401,98,20);
 
 
--- Task 6 - Show new record
+-- Task 9 - Show new record
 SELECT *
     FROM Gift
     WHERE giftID = 401;
 
 
--- Task 7 - Naughty child
+-- Task 10 - Naughty child
 UPDATE Child
     SET nice = FALSE
     WHERE childID = 172;
 
 
--- Task 8 - Show updated record
+-- Task 11 - Show updated record
 SELECT *
     FROM Child
     WHERE childID = 172;
 
 
--- Task 9 - Naughty gift
+-- Task 12 - Naughty gift
 UPDATE Gift
-    SET item = "Lump of Coal",
-        cost = 0.50
+    SET toyID = 0
     WHERE childID = 172;
 
 
--- Task 10 - Show updated records
+-- Task 13 - Show updated records
 SELECT *
     FROM Gift
     WHERE childID = 172;
 
 
--- Task 11 - Specific gift
-SELECT Child.childID, firstName, lastName
+-- Task 14 - Specific gift
+SELECT Child.childID,
+       firstName,
+       lastName
     FROM Child, Gift
     WHERE Child.childID = Gift.childID
       AND item = "Chad Valley Wooden Pizza"
     ORDER BY Child.childID DESC;
 
 
--- Task 12 - Same surname gifts - Surname will be different
+-- Task 15 - Same surname gifts - Surname will be different
 SELECT childID, firstName
     FROM Child
     WHERE lastName = "Friend"
     ORDER BY firstName ASC;
 
 
--- Task 13 - Surname and gifts - Surname will be different
-SELECT Child.childID, firstName, item
-    FROM Child, Gift
+-- Task 16 - Surname and gifts - Surname will be different
+SELECT Child.childID,
+       firstName,
+       name,
+       giftID
+    FROM Child,
+         Gift,
+         Toy
     WHERE Child.childID = Gift.childID
+      AND Gift.toyID = Toy.toyID
       AND lastName = "Friend"
     ORDER BY firstName ASC;
 
 
--- Task 14 - Change own gifts (childID will be different)
-UPDATE Gifts
-    SET item = "Steak and chips",
-        cost = 35.00
+-- Task 17 - Change own gifts (childID will be different)
+UPDATE Gift
+    SET toyID = 20,
     WHERE childID = 19;
 
 
--- Task 15 - Add Own Gift (childID will be different)
+-- Task 18 - Add Own Gift (childID will be different)
 INSERT INTO Gift
-    VALUES (402,19,"Bell 525 Relentless", 20000000)
+    VALUES (402,19,20)
 
 
--- Task 16 - Show modified and new records (childID will be different)
-SELECT Child.childID, firstName, item, cost
-    FROM Child, Gift
+-- Task 19 - Show modified and new records (childID will be different)
+SELECT Child.childID,
+       firstName,
+       item,
+       cost
+    FROM Child,
+         Gift,
+         Toy
     WHERE Child.childID = Gift.childID
+      AND Gift.toyID = Toy.toyID
       AND Child.childID = 19
     ORDER BY cost DESC;
 
 
--- Task 17 - Delivery List - Nice children
-SELECT Child.childID, firstName, lastName, item
-    FROM Child, Gift
+-- Task 20 - Delivery List - Nice children
+SELECT Child.childID,
+       firstName,
+       lastName,
+       name,
+       nice
+    FROM Child,
+         Gift
     WHERE Child.childID = Gift.childID
       AND nice = TRUE
     ORDER BY lastName ASC,
              firstName ASC;
 
 
--- Task 18 - On Santa's Delivery List
+-- Task 21 - On Santa's Delivery List
 UPDATE Child
     SET nice = TRUE
     WHERE childID = 19;
 
-SELECT firstName, lastName, item
-    FROM Child, Gift
+SELECT firstName,
+       lastName,
+       name
+    FROM Child,
+         Gift
     WHERE Child.childID = Gift.childID
       AND nice = TRUE
       AND Child.childID = 19;
-
-
-/*
-Revert database to original state
-*/
-
--- Undo Task 3 - Extra Gift
-DELETE FROM Gift
-    WHERE giftID = 401;
-
--- Undo Task 4 - Naughty Child
-UPDATE Child
-    SET nice = True
-    WHERE childID = 172;
-
--- Undo Task 5 - Naughty Gift
-UPDATE Gift
-    SET item = "Gabby's Dollhouse Cat Friendship Cruise Ship Playset"
-    WHERE childID = 172;
-
--- Undo Task 8 - My gifts
-DELETE FROM Gift
-    WHERE childID = 19;
-
--- Undo Task 11 - Off the Delivery List
-UPDATE Child
-    SET nice = FALSE
-    WHERE childID = 19;
