@@ -102,7 +102,7 @@ Order the names alphbetically.
 18. Without getting caught, make sure there are at least three presents for yourself in the `Gift` table.
 Don't steal somebody else's!
 
-19. Create a query to show all the fields from all that tables that are about you.
+19. Display all the fields from the three linked tables, that are about you.
 Toys are to be sorted from most to least expensive.
 
 20. The elves want a delivery list for Santa.
