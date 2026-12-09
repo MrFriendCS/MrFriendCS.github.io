@@ -60,9 +60,9 @@ Sort the results alphabetically for both forename and surname.
 
 5. Add a new toy to the `Toy` table:
 
-```
-20,"PS5 - 1TB",569.99
-```
+    ```
+    20,"PS5 - 1TB",569.99
+    ```
 
 {:start="6"}
 6. Display all the records in the `Gift` table if the gift is a `LEGO Technic Lamborghini`.
@@ -70,9 +70,9 @@ Sort the results alphabetically for both forename and surname.
 7. Child 98 has been very nice and will get an extra gift.
 Add the following details to the `Gift` table:
 
-```
-401,98,20
-```
+    ```
+    401,98,20
+    ```
 
 {:start="8"}
 8. Create a query to show just the new record.
