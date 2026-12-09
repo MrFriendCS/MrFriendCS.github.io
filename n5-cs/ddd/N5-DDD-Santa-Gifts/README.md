@@ -61,7 +61,7 @@ Sort the results alphabetically for both forename and surname.
 5. Add a new toy to the `Toy` table:
 
 ```
-20,"PS5",299.00
+20,"PS5 - 1TB",569.99
 ```
 
 {:start="6"}
@@ -109,11 +109,11 @@ The elves are insistent that ***only*** nice children are to appear on this list
 Naughty children will be on their own 'special' list.
 An example of the output is shown below:
 
-| childId | firstName | lastName   | name |
-| ------- | --------  | -------    | ---- |
-| 173     | David     | Best       | Marbles |
-| 7       | Bianca    | Brotherton | Playdoh |
-| 91      | Billy     | Brotherton | Maths set |
+    | childId | firstName | lastName   | name |
+    | ------- | --------  | -------    | ---- |
+    | 173     | David     | Best       | Marbles |
+    | 7       | Bianca    | Brotherton | Playdoh |
+    | 91      | Billy     | Brotherton | Maths set |
 
 {:start="20"}
 20. Add an additional filter to the previous query so that it only shows what will be delivered to you.
