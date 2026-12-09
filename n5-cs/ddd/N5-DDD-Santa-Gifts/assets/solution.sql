@@ -41,8 +41,10 @@ SELECT *
 
 -- Task 7 - Gift table data
 SELECT *
-    FROM Gift
-    WHERE item = "LEGO Technic Lamborghini";
+    FROM Gift,
+         Toy
+    WHERE Gift.toyID = Toy.toyID
+      AND name = "LEGO Technic Lamborghini";
 
 
 -- Task 8 - Extra gift
@@ -84,8 +86,9 @@ SELECT *
 SELECT Child.childID,
        firstName,
        lastName
-    FROM Child, Gift
+    FROM Child, Gift, Toy
     WHERE Child.childID = Gift.childID
+      AND Gift.toyID = Toy.toyID
       AND item = "Chad Valley Wooden Pizza"
     ORDER BY Child.childID DESC;
 
@@ -113,19 +116,19 @@ SELECT Child.childID,
 
 -- Task 17 - Change own gifts (childID will be different)
 UPDATE Gift
-    SET toyID = 20,
+    SET toyID = 20
     WHERE childID = 19;
 
 
 -- Task 18 - Add Own Gift (childID will be different)
 INSERT INTO Gift
-    VALUES (402,19,20)
+    VALUES (402,19,20);
 
 
 -- Task 19 - Show modified and new records (childID will be different)
 SELECT Child.childID,
        firstName,
-       item,
+       name,
        cost
     FROM Child,
          Gift,
@@ -143,8 +146,10 @@ SELECT Child.childID,
        name,
        nice
     FROM Child,
-         Gift
+         Gift,
+         Toy
     WHERE Child.childID = Gift.childID
+      AND Gift.toyID = Toy.toyID
       AND nice = TRUE
     ORDER BY lastName ASC,
              firstName ASC;
@@ -155,9 +160,11 @@ UPDATE Child
     SET nice = TRUE
     WHERE childID = 19;
 
-SELECT firstName,
+SELECT Child.childID,
+       firstName,
        lastName,
-       name
+       name,
+       nice
     FROM Child,
          Gift
     WHERE Child.childID = Gift.childID
