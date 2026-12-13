@@ -2,10 +2,10 @@
 # Author: Mr Friend
 # Date: 13 Dec 2026
 
-# Get etra code
+# Get extra code
 import random
 
-# Intialise variables and data structures
+# Initialise variables and data structures
 noOfKids: int = 0
 name: str = ""
 behaviour: str = ""
