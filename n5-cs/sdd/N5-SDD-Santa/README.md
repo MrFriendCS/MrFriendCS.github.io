@@ -5,7 +5,7 @@
 
 It's the most wonderful time of the year, unless you work at the North Pole where the stress levels are high!
 Santa's Chief Technology Elf (CTE) wants a new system for working with the naughty and nice list.
-It must store the names of all the children and whether they have been naughty or nice, and allocate each child a gift from Santa.
+It must store the names of all the children, find out whether each child has been naughty or nice, and allocate each child a gift from Santa.
 In addition, it will need to display statistics about the children on the list.
 
 The CTE realises that this is a huge task, so a proof of concept is needed to give an idea of what could be possible.
@@ -27,7 +27,7 @@ This will change if the CTE approves the program.
 
 ## Design (Structure diagram)
 
-![Structure Diagram](assets/sd2.png)
+![Structure Diagram](assets/sd1.png)
 
 
 ## Tasks
@@ -56,7 +56,7 @@ Enter the name of each child:
   Name of child 2: Peter
   Name of child 3: John
 
-Behaviour:
+Gifts:
 
   Is Wendy nice? yes
     Wendy - Tennis ball
