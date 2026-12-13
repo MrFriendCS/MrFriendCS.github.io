@@ -1,4 +1,4 @@
-# Title: N5-SDD-Santa-List
+# Title: N5 SDD Santa List
 # Author: Mr Friend
 # Date: 13 Dec 2026
 
@@ -14,7 +14,6 @@ gift: str = ""
 naughty: int = 0
 
 names: list[str] = ["" for index in range(5)]
-behaviours: list[str] = ["" for index in range(5)]
 gifts: list[str] = ["Fidget toy", "Hula hoop", "Tennis ball", "Teddy"]
 
 # Display header
@@ -61,11 +60,13 @@ for index in range(noOfKids):
 
 # Display sub-header
 print()
-print("Behaviour:")
-print()
+print("Gifts:")
 
-# Loop for each child - Behaviours
+# Loop for each child - Gifts
 for index in range(noOfKids):
+    
+    # Blank line
+    print()
     
     # Is child nice?
     behaviour = input("  Is " + names[index] + " nice? ")
@@ -79,20 +80,9 @@ for index in range(noOfKids):
     
         # Is child nice?
         behaviour = input("  Is " + names[index] + " nice? ")
-
-    # Add behaviour to array of behaviours
-    behaviours[index] = behaviour
-
-# Display sub-header
-print()
-print("Gifts:")
-print()
-
-# Loop for each child - Gifts
-for index in range(noOfKids):
     
     # Pick a gift
-    if behaviours[index] == 'yes':
+    if behaviour == 'yes':
         
         # Pick a gift
         giftNo = random.randint(0, len(gifts) - 1)
@@ -108,7 +98,7 @@ for index in range(noOfKids):
         naughty = naughty + 1
     
     # Display name and gift of each child
-    print("  " + names[index] + " - " + gift)
+    print("    " + names[index] + " - " + gift)
 
 # Display sub-header
 print()

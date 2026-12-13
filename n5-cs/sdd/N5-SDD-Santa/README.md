@@ -27,7 +27,7 @@ This will change if the CTE approves the program.
 
 ## Design (Structure diagram)
 
-![Structure Diagram](assets/sd1.png)
+![Structure Diagram](assets/sd2.png)
 
 
 ## Tasks
@@ -59,14 +59,13 @@ Enter the name of each child:
 Behaviour:
 
   Is Wendy nice? yes
+    Wendy - Tennis ball
+
   Is Peter nice? no
+      Peter - Lump of coal
+      
   Is John nice? yes
-
-Gifts:
-
-  Wendy - Tennis ball
-  Peter - Lump of coal
-  John - Fidget toy
+    John - Fidget toy
 
 Statistics:
 
