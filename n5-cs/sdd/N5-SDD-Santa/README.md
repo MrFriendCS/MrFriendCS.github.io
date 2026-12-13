@@ -4,7 +4,7 @@
 ## Introduction
 
 It's the most wonderful time of the year, unless you work at the North Pole where the stress levels are high!
-Santa's Chief Techonolgy Elf (CTE) wants a new system for working with the naughty and nice list.
+Santa's Chief Technology Elf (CTE) wants a new system for working with the naughty and nice list.
 It must store the names of all the children and whether they have been naughty or nice, and allocate each child a gift from Santa.
 In addition, it will need to display statistics about the children on the list.
 

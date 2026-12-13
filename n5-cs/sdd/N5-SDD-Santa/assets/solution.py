@@ -96,6 +96,8 @@ for index in range(noOfKids):
         
         # Pick a gift
         giftNo = random.randint(0, len(gifts) - 1)
+        
+        gift = gifts[giftNo]
     
     else:
         
