@@ -17,9 +17,9 @@ The CTE realises that this is a huge task, so a proof of concept is needed to gi
 
 - The shortest name will have at least three letters.
 
-- Only __yes__ _or_ __no__ are acceptable when asking if a child is nice. 
-- The gift list only has four gifts.
+- Only __yes__ _or_ __no__ are acceptable when asking if a child is nice.
 
+- The gift list only has four gifts.
 This will change if the CTE approves the program.
 
 - Naughty children get a lump of coal as their gift.
