@@ -1,0 +1,72 @@
+# N5 SDD - Santa's List
+
+
+## Introduction
+
+It's the most wonderful time of the year, unless you work at the North Pole where the stress levels are high!
+Santa's Chief Techonolgy Elf (CTE) wants a new system for working with the naughty and nice list.
+It must keep the names of all the children, whether they have been naughty or nice, their gift from Santa.
+In addition, it will need to provide statistics of what has happened.
+
+The CTE realises that this is a huge task, so a proof of concept is needed to give an idea of what could be possible.
+
+
+## Assumptions
+
+- The system will work with a maximum of five children.
+- The shortest name will have at least three letters.
+- The only answers when asking if a child is nice are __yes__ _or_ __no__.
+- Naughty children get a lump of coal as their gift.
+
+
+## Design (Structure diagram)
+
+![Structure Diagram](assets/sd1.png)
+
+
+## Tasks
+
+1. Create a comprehensive test plan for the program.  Use OneNote.
+
+2. Implement a program that matches the structure diagram below.
+Ensure the code is efficient.
+
+3. Use the test plan to check that the program works correctly.
+
+
+### User experience
+
+Below is an example of the user experience.
+
+```
+Santa's Gift List
+-----------------
+
+How many children? 3
+
+Enter the name of each child:
+
+  Name of child 1: Wendy
+  Name of child 2: Peter
+  Name of child 3: John
+
+Behaviour:
+
+  Is Wendy nice? yes
+  Is Peter nice? no
+  Is John nice? yes
+
+Gifts:
+
+  Wendy - Tennis ball
+  Peter - Lump of coal
+  John - Fidget toy
+
+Statistics:
+
+  Children: 3
+    Naughty: 1
+    Nice: 2
+
+=================
+```

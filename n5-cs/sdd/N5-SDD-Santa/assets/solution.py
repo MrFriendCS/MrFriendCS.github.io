@@ -10,10 +10,12 @@ noOfKids: int = 0
 name: str = ""
 behaviour: str = ""
 giftNo: int = 0
+gift: str = ""
+naughty: int = 0
 
 names: list[str] = ["" for index in range(5)]
 behaviours: list[str] = ["" for index in range(5)]
-gifts: list[str] = ["Fidget toy", "Stress ball", "Tennis ball", "Lump of coal"]
+gifts: list[str] = ["Fidget toy", "Hula hoop", "Tennis ball", "Teddy"]
 
 # Display header
 print("Santa's Gift List")
@@ -78,7 +80,7 @@ for index in range(noOfKids):
         # Is child nice?
         behaviour = input("  Is " + names[index] + " nice? ")
 
-    # Add nice to array of behaviours
+    # Add behaviour to array of behaviours
     behaviours[index] = behaviour
 
 # Display sub-header
@@ -93,15 +95,28 @@ for index in range(noOfKids):
     if behaviours[index] == 'yes':
         
         # Pick a gift
-        giftNo = random.randint(0, len(gifts) - 2)
+        giftNo = random.randint(0, len(gifts) - 1)
     
     else:
         
         # Lump of coal
-        giftNo = len(gifts) - 1
+        gift = "Lump of coal"
+        
+        # Increment naughty
+        naughty = naughty + 1
     
     # Display name and gift of each child
-    print(names[index] + " - " + gifts[giftNo])
+    print("  " + names[index] + " - " + gift)
+
+# Display sub-header
+print()
+print("Statistics:")
+print()
+
+# Display totals
+print("  Children: " + str(noOfKids))
+print("    Naughty: " + str(naughty))
+print("    Nice: " + str(noOfKids - naughty))
 
 # Display footer
 print()
