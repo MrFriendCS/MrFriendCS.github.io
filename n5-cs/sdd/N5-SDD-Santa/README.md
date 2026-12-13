@@ -5,21 +5,21 @@
 
 It's the most wonderful time of the year, unless you work at the North Pole where the stress levels are high!
 Santa's Chief Techonolgy Elf (CTE) wants a new system for working with the naughty and nice list.
-It must keep the names of all the children, whether they have been naughty or nice, their gift from Santa.
-In addition, it will need to provide statistics of what has happened.
+It must store the names of all the children and whether they have been naughty or nice, and allocate each child a gift from Santa.
+In addition, it will need to display statistics about the children on the list.
 
 The CTE realises that this is a huge task, so a proof of concept is needed to give an idea of what could be possible.
 
 
 ## Assumptions
 
-- The system will work with a maximum of five children.
+- The system will work with between one and five children.
 
 - The shortest name will have at least three letters.
 
 - Only __yes__ _or_ __no__ are acceptable when asking if a child is nice.
 
-- The gift list only has four gifts.
+- The gift list contains four possible gifts for nice children.
 This will change if the CTE approves the program.
 
 - Naughty children get a lump of coal as their gift.
@@ -34,7 +34,7 @@ This will change if the CTE approves the program.
 
 1. Create a comprehensive test plan for the program.  Use OneNote.
 
-2. Implement a program that matches the structure diagram below.
+2. Implement a program that matches the structure diagram above.
 Ensure the code is efficient.
 
 3. Use the test plan to check that the program works correctly.
