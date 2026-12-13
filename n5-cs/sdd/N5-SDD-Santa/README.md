@@ -62,7 +62,7 @@ Gifts:
     Wendy - Tennis ball
 
   Is Peter nice? no
-      Peter - Lump of coal
+    Peter - Lump of coal
       
   Is John nice? yes
     John - Fidget toy
