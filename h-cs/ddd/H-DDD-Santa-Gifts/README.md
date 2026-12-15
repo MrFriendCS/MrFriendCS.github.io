@@ -100,7 +100,7 @@ Only include nice children to create an output similar to the one below.
     | ------- | -------- | ------- | ----------- |
     | 894     | Billy    | Bragg   | 7 |
 
-__N.B.__ The result of one VIEW can be used in another VIEW.
+    __N.B.__ The result of one VIEW can be used in another VIEW.
 
 {:start="15"}
 15. Will every child get a gift?
@@ -139,6 +139,7 @@ Sort the names, forename and surname, alphabetically.
 
 __N.B.__ Two VIEWs could be useful.
 
+{:start="20"}
 20. Mrs Claus feels that Santa has been too generous again this year.
 Replace the most expensive toy(s) in the Toy table with the following toy.
 
@@ -146,7 +147,7 @@ Replace the most expensive toy(s) in the Toy table with the following toy.
     | ----                                   | ---- |
     | Squishmallows Squish-a-Longs - 14 Pack | 18.00 |
 
-__N.B.__ A sub-query could be useful.
+    __N.B.__ A sub-query could be useful.
 
 {:start="21"}
 21. Write the SQL to show the modified toy record.
