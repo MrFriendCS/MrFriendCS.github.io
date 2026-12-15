@@ -105,7 +105,12 @@ Only include nice children to create an output similar to the one below.
 {:start="15"}
 15. Will every child get a gift?
 Display how many children will get a gift of some description.
-Coal is not a gift!
+Coal is a gift, just not a nice one!
+Create an output similar to the one below.
+
+    | Recipients |
+    | ---------- |
+    | 196 |
 
 16. Santa's elves have been watching!
 Change everyone with your surname to show they've been naughty.

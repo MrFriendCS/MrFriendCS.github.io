@@ -114,7 +114,7 @@ SELECT Child.childID AS childID,
 
 -- Task 15 - Everyone gets a gift?
 
-CREATE TEMP VIEW Present (childID) AS
+CREATE TEMP VIEW Present AS
     SELECT childID
         FROM Gift
         GROUP BY childID;
@@ -164,7 +164,7 @@ CREATE TEMP VIEW CoalKids (childID, coalCount) AS
         FROM Child,
              Gift
         WHERE Child.childID = Gift.childID
-          AND item LIKE "%coal%"
+          AND name LIKE "%coal%"
         GROUP BY Child.childID;
 
 CREATE TEMP VIEW MaxCoal AS
