@@ -60,11 +60,14 @@ SELECT nice AS [Naughty / Nice],
     GROUP BY nice;
 
 
--- Task 10 - Suranems and naughty / nice with count
-SELECT nice AS [Naughty / Nice],
+-- Task 10 - Naughty surnames with count
+SELECT lastName,
        COUNT(*) AS [Number of Children]
     FROM Child
-    GROUP BY lastName, nice;
+    WHERE nice = FALSE
+    GROUP BY lastName
+    ORDER BY [Number of Children] DESC,
+             lastName ASC;
 
 
 -- Task 11 - 5% decrease in gift Cost
@@ -88,17 +91,18 @@ SELECT *
 CREATE TEMP VIEW NiceKids AS
     SELECT Child.childID AS childID,
            COUNT(*) AS giftCount
-    FROM Child,
-         Gift
-    WHERE Child.childID = Gift.childID
-      AND nice = TRUE
-    GROUP BY Child.childID;
+        FROM Child,
+             Gift
+        WHERE Child.childID = Gift.childID
+          AND nice = TRUE
+        GROUP BY Child.childID;
 
 CREATE TEMP VIEW MaxGift AS
-SELECT MAX(giftCount) AS maxGift
-    FROM NiceKids;
+    SELECT MAX(giftCount) AS maxGift
+        FROM NiceKids;
 
-SELECT childID, firstName AS Forename,
+SELECT Child.childID AS childID,
+       firstName AS Forename,
        lastName AS Surname,
        maxGift AS [No of Gifts]
     FROM Child, NiceKids, MaxGift
@@ -112,8 +116,8 @@ SELECT childID, firstName AS Forename,
 
 CREATE TEMP VIEW Present (childID) AS
     SELECT childID
-    FROM Gift
-    GROUP BY childID;
+        FROM Gift
+        GROUP BY childID;
 
 SELECT COUNT(*) AS Recipients
     FROM Present;
@@ -126,38 +130,46 @@ UPDATE Child
 
 
 -- Task 17 - Coal for naughty children
+CREATE TEMP VIEW Naughty AS
+    SELECT Child.childID AS childID
+        FROM Child,
+             Gift
+        WHERE Child.childId = Gift.childID
+          AND lastName = "MacNeil"
+        GROUP BY Child.childID;
+
 UPDATE Gift
-    SET item = "Lump of coal",
-        cost = 0.50
-    WHERE childID IN 
-        (SELECT childID
-             FROM Child
-             WHERE lastName = "MacNeil");
+    SET toyID = 0
+    WHERE childID IN (
+        SELECT *
+            FROM Naughty);
 
 
 -- Task 18 - Show changes
 SELECT *
     FROM Child,
-         Gift
+         Gift,
+         Toy
     WHERE Child.childID = Gift.childID
+      AND Gift.toyID = Toy.toyID
       AND lastName = "MacNeil"
-    ORDER BY firstName ASC, 
-             childID ASC;
+    ORDER BY firstName ASC;
+
 
 -- Task 19 - Most coal
 
 CREATE TEMP VIEW CoalKids (childID, coalCount) AS
     SELECT Child.childID,
            COUNT(*)
-    FROM Child,
-         Gift
-    WHERE Child.childID = Gift.childID
-      AND item LIKE "%coal%"
-    GROUP BY Child.childID;
+        FROM Child,
+             Gift
+        WHERE Child.childID = Gift.childID
+          AND item LIKE "%coal%"
+        GROUP BY Child.childID;
 
 CREATE TEMP VIEW MaxCoal AS
     SELECT MAX(coalCount) AS maxCoal
-    FROM CoalKids;
+        FROM CoalKids;
 
 SELECT firstName,
        lastName,
@@ -175,7 +187,7 @@ SELECT firstName,
 
 CREATE TEMP VIEW Cost AS
     SELECT MAX(cost) AS maxCost
-    FROM Toy;
+        FROM Toy;
 
 UPDATE Toy
     SET name = "Squishmallows Squish-a-Longs - 14 Pack", 

@@ -71,14 +71,16 @@ Calculate the correct value.
 8. For each surname, display how many children have that surname.
 
 9. Display how many children have been nice, and how many have not.
-
-10. Display how many children have been naughty or nice.
 Create an output similar to the one below.
 
     | Naughty / Nice | Number of Children |
     | -------------- | ------------------ |
     | 0              | 17 |
     | 1              | 183 |
+
+10. By surname, display how many children have been naughty.
+Sort by naughtyist surname first, then alphabetically by surname
+
 
 {:start="11"}
 11. Due to increased productivity, all of the costs have decreased by 5%.
@@ -88,7 +90,7 @@ Change the price of all the toys accordingly.
 It should still be 50p.
 Correct this error.
 
-13. Show the details of all the gifts to show that this change has been made.
+13. Show the details of all the toys to show that these changes have been made.
 
 14. By chance, some children get more presents than others.
 Who is getting the most, and how many will they get?
@@ -109,19 +111,22 @@ Coal is not a gift!
 Change everyone with your surname to show they've been naughty.
 
 17. Ensure that everyone with your surname only gets a `Lump of coal`.
-Some useful code, for a sub-query, is shown below.
 
-```sql
-...
-    WHERE childID IN 
-        (SELECT childID
-            FROM ...
-                        );
-```
+    1. Create a VIEW.
+
+    2. Use the VIEW in a subquery:
+
+        ```sql
+        ...
+            WHERE childID IN 
+                (SELECT childID
+                    FROM ...
+                                );
+        ```
 
 {:start="18"}
-18. Display all the details from `Child` and `Gift` of the naughty children.
-Sort forenames alphabetically, and then childID from smallest to largest.
+18. Display all the details from `Child`, `Gift`, and 'Toy' for all the children with your surname.
+Sort forenames alphabetically.
 
 19. Some children will get a lump of coal.
 Who is getting the most, and how many lumps will they get?
