@@ -62,10 +62,10 @@ Forenames are to be alphabetical.
 
 5. Calculate the total cost of all the gifts.
 
-6. Santa's local currency is Norwegian Kroner, with £1 = 13.57 kr.
-Display the cost of all the toys in Kroner, rounded to 0 decimal places.
+6. Santa's local currency is Norwegian Kroner, with £1 = 12.92 kr.
+Display the total cost of all the toys in Kroner, rounded to 0 decimal places.
 
-7. Santa estimates that overall it costs about £15 to make a toy, but Mrs Claus thinks it's more.
+7. Santa estimates that it costs about £15 to make a toy, but Mrs Claus thinks it's more.
 Calculate the correct value.
 
 8. For each surname, display how many children have that surname.
@@ -84,9 +84,13 @@ Create an output similar to the one below.
 11. Due to increased productivity, all of the costs have decreased by 5%.
 Change the price of all the toys accordingly.
 
-12. Show the details of all the gifts to show that this change has been made.
+12. Unfortunately, the price of coal has also been reduced by 5%.
+It should still be 50p.
+Correct this error.
 
-13. By chance, some children get more presents than others.
+13. Show the details of all the gifts to show that this change has been made.
+
+14. By chance, some children get more presents than others.
 Who is getting the most, and how many will they get?
 Only include nice children to create an output similar to the one below.
 
@@ -96,15 +100,15 @@ Only include nice children to create an output similar to the one below.
 
 **N.B.** The result of one VIEW can be used in another VIEW.
 
-{:start="14"}
-14. Will every child get a gift?
+{:start="15"}
+15. Will every child get a gift?
 Display how many children will get a gift of some description.
 Coal is not a gift!
 
-15. Santa's elves have been watching!
+16. Santa's elves have been watching!
 Change everyone with your surname to show they've been naughty.
 
-16. Ensure that all the newly regsitered naughty children only get a `Lump of coal`.
+17. Ensure that all the newly regsitered naughty children only get a `Lump of coal`.
 Some useful code, for a sub-query, is shown below.
 
 ```sql
@@ -115,20 +119,20 @@ Some useful code, for a sub-query, is shown below.
                         );
 ```
 
-{:start="17"}
-17. Display all the details from `Child` and `Gift` of the newly naughty children.
+{:start="18"}
+18. Display all the details from `Child` and `Gift` of the newly naughty children.
 Sort forenames alphabetically, and then childID from smallest to largest.
 
-18. Some children will get a lump of coal.
+19. Some children will get a lump of coal.
 Who is getting the most, and how many lumps will they get?
 Sort the names, forename and surname, alphabetically.
 
-19. Mrs Claus feels that Santa has been too generous again this year.
+20. Mrs Claus feels that Santa has been too generous again this year.
 Replace the most expensive gift(s) with the following gift:
 
     | gift                                   | cost |
     | ----                                   | ---- |
     | Squishmallows Squish-a-Longs - 14 Pack | 18.00 |
 
-{:start="20"}
-20. Write the SQL to show the modified gift records.
+{:start="21"}
+21. Write the SQL to show the modified gift records.

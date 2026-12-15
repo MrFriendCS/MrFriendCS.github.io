@@ -25,9 +25,8 @@ SELECT firstName,
 
 -- Task 4 - Lego gifts
 SELECT name
-    FROM Gift
-    WHERE name LIKE "%LEGO%"
-    GROUP BY name;
+    FROM Toy
+    WHERE name LIKE "%LEGO%";
 
 
 -- Task 5 - Cost of all goods
@@ -38,7 +37,7 @@ SELECT SUM(cost) AS [Cost (£)]
 
 
 -- Task 6 - Cost in Kroner
-SELECT ROUND(SUM(cost) * 14.079458, 0) AS [Cost (NOK)]
+SELECT ROUND(SUM(cost) * 12.92, 0) AS [Cost (NOK)]
     FROM Toy;
 
 
@@ -74,12 +73,18 @@ UPDATE Toy
     SET cost = ROUND((cost * 0.95),2);
 
 
--- Task 12 - 5% decrease in gift Cost
+-- Task 12 - Evidence of 5% decrease
 SELECT *
     FROM Toy;
 
 
--- Task 13 - Most gifts
+-- Task 13 - 5% decrease in gift Cost
+UPDATE Toy
+    SET cost = ROUND((cost * 0.95),2)
+    WHERE toyID = 0;
+
+
+-- Task 14 - Most gifts
 
 CREATE TEMP VIEW NiceKids AS
     SELECT Child.childID AS childID,
@@ -104,7 +109,7 @@ SELECT childID, firstName AS Forename,
              lastName ASC;
 
 
--- Task 14 - Everyone gets a gift?
+-- Task 15 - Everyone gets a gift?
 
 CREATE TEMP VIEW Present (childID) AS
     SELECT childID
@@ -115,13 +120,13 @@ SELECT COUNT(*) AS Recipients
     FROM Present;
 
 
--- Task 15 - Naughty children!
+-- Task 16 - Naughty children!
 UPDATE Child
     SET nice = FALSE
     WHERE lastName = "MacNeil";
 
 
--- Task 16 - Coal for naughty children
+-- Task 17 - Coal for naughty children
 UPDATE Gift
     SET item = "Lump of coal",
         cost = 0.50
@@ -131,7 +136,7 @@ UPDATE Gift
              WHERE lastName = "MacNeil");
 
 
--- Task 17 - Show changes
+-- Task 18 - Show changes
 SELECT *
     FROM Child,
          Gift
@@ -140,7 +145,7 @@ SELECT *
     ORDER BY firstName ASC, 
              childID ASC;
 
--- Task 18 - Most coal
+-- Task 19 - Most coal
 
 CREATE TEMP VIEW CoalKids (childID, coalCount) AS
     SELECT Child.childID,
@@ -152,7 +157,7 @@ CREATE TEMP VIEW CoalKids (childID, coalCount) AS
     GROUP BY Child.childID;
 
 CREATE TEMP VIEW MaxCoal AS
-	SELECT MAX(coalCount) AS maxCoal
+    SELECT MAX(coalCount) AS maxCoal
     FROM CoalKids;
 
 SELECT firstName,
@@ -167,7 +172,7 @@ SELECT firstName,
              lastName ASC;
 
 
--- Task 19 - Swap for most expensive for cheaper gifts
+-- Task 20 - Swap for most expensive for cheaper gifts
 
 CREATE TEMP VIEW Cost AS
     SELECT MAX(cost) AS maxCost
@@ -181,7 +186,7 @@ UPDATE Toy
              FROM Cost);
 
 
--- Task 20 - Show changes
+-- Task 21 - Show changes
 SELECT *
     FROM Toy
     WHERE name = "Squishmallows Squish-a-Longs - 14 Pack";
