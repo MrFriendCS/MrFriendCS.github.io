@@ -65,7 +65,7 @@ Forenames are to be alphabetical.
 6. Santa's local currency is Norwegian Kroner, with £1 = 12.92 kr.
 Display the total cost of all the toys in Kroner, rounded to 0 decimal places.
 
-7. Santa estimates that it costs about £15 to make a toy, but Mrs Claus thinks it's more.
+7. Santa estimates that it costs about £15 per gift, but Mrs Claus thinks it's more.
 Calculate the correct value.
 
 8. For each surname, display how many children have that surname.
