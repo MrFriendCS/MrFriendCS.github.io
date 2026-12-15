@@ -1,7 +1,7 @@
 /*
 Title: H DDD Santa Gifts
 Author: Mr Friend
-Date: 12 Dec 2024
+Date: 15 Dec 2026
 */
 
 -- Task 1 - Number of children
@@ -15,7 +15,8 @@ SELECT COUNT(*) AS Gifts
 
 
 -- Task 3 - Mac or Mc
-SELECT firstName, lastName
+SELECT firstName,
+       lastName
     FROM Child
     WHERE lastName LIKE "Mac%" 
        OR lastName LIKE "Mc%"
@@ -23,70 +24,79 @@ SELECT firstName, lastName
 
 
 -- Task 4 - Lego gifts
-SELECT item
+SELECT name
     FROM Gift
-    WHERE item LIKE "%LEGO%"
-	GROUP BY item;
+    WHERE name LIKE "%LEGO%"
+    GROUP BY name;
 
 
 -- Task 5 - Cost of all goods
 SELECT SUM(cost) AS [Cost (£)]
-    FROM Gift;
+    FROM Gift,
+         Toy
+    WHERE Gift.toyID = Toy.toyID;
 
 
 -- Task 6 - Cost in Kroner
-SELECT ROUND(SUM(cost) * 14.079458, 0) 
-       AS [Cost (NOK)]
-    FROM Gift;
+SELECT ROUND(SUM(cost) * 14.079458, 0) AS [Cost (NOK)]
+    FROM Toy;
 
 
 -- Task 7 - Check estimated cost
 SELECT ROUND(AVG(cost), 2) As Average
-    FROM Gift;
+    FROM Toy;
 
 
 -- Task 8 - Surnames with count
-SELECT lastName, COUNT(*) AS Children
+SELECT lastName,
+       COUNT(*) AS Children
     FROM Child
     GROUP BY lastName;
 
 
 -- Task 9 - Naughty / Nice with count
-SELECT nice AS [Naughty / Nice], COUNT(*) AS [Number of Children]
+SELECT nice AS [Naughty / Nice],
+       COUNT(*) AS [Number of Children]
     FROM Child
     GROUP BY nice;
 
 
 -- Task 10 - Suranems and naughty / nice with count
-SELECT lastName AS Surname, nice AS [Naughty / Nice], COUNT(*) AS [Number of Children]
+SELECT lastName AS Surname,
+       nice AS [Naughty / Nice],
+       COUNT(*) AS [Number of Children]
     FROM Child
     GROUP BY lastName, nice;
 
 
 -- Task 11 - 5% decrease in gift Cost
-UPDATE Gift
+UPDATE Toy
     SET cost = ROUND((cost * 0.95),2);
 
 
 -- Task 12 - 5% decrease in gift Cost
 SELECT *
-    FROM Gift;
+    FROM Toy;
 
 
 -- Task 12 - Most gifts
 
-CREATE TEMP VIEW NiceKids (childID, giftCount) AS
-    SELECT Child.childID, COUNT(*)
-    FROM Child, Gift
+CREATE TEMP VIEW NiceKids AS
+    SELECT Child.childID AS childID,
+           COUNT(*) AS giftCount
+    FROM Child,
+         Gift
     WHERE Child.childID = Gift.childID
       AND nice = TRUE
     GROUP BY Child.childID;
 
-CREATE TEMP VIEW MaxGift (maxGift) AS
-SELECT MAX(giftCount)
+CREATE TEMP VIEW MaxGift AS
+SELECT MAX(giftCount) AS maxGift
     FROM NiceKids;
 
-SELECT firstName, lastName, maxGift AS Gifts
+SELECT childID, firstName AS Forename,
+       lastName AS Surname,
+       maxGift AS [No of Gifts]
     FROM Child, NiceKids, MaxGift
     WHERE Child.childID = NiceKids.childID
       AND NiceKids.giftCount = maxGift
@@ -123,7 +133,8 @@ UPDATE Gift
 
 -- Task  - Show changes
 SELECT *
-    FROM Child, Gift
+    FROM Child,
+         Gift
     WHERE Child.childID = Gift.childID
       AND lastName = "MacNeil"
     ORDER BY firstName ASC, 
@@ -132,18 +143,24 @@ SELECT *
 -- Task 16 - Most coal
 
 CREATE TEMP VIEW CoalKids (childID, coalCount) AS
-    SELECT Child.childID, COUNT(*)
-    FROM Child, Gift
+    SELECT Child.childID,
+           COUNT(*)
+    FROM Child,
+         Gift
     WHERE Child.childID = Gift.childID
-	  AND item LIKE "%coal%"
-	GROUP BY Child.childID;
+      AND item LIKE "%coal%"
+    GROUP BY Child.childID;
 
-CREATE TEMP VIEW MaxCoal (maxCoal) AS
-	SELECT MAX(coalCount)
+CREATE TEMP VIEW MaxCoal AS
+	SELECT MAX(coalCount) AS maxCoal
     FROM CoalKids;
 
-SELECT firstName, lastName, maxCoal AS Lumps
-    FROM Child, CoalKids, MaxCoal
+SELECT firstName,
+       lastName,
+       maxCoal AS Lumps
+    FROM Child,
+         CoalKids,
+         MaxCoal
     WHERE Child.childID = CoalKids.childID
       AND CoalKids.coalCount = maxCoal
     ORDER BY firstName ASC, 
@@ -152,12 +169,12 @@ SELECT firstName, lastName, maxCoal AS Lumps
 
 -- Task 17 - Swap for most expensive for cheaper gifts
 
-CREATE TEMP VIEW Cost (maxCost) AS
-    SELECT MAX(cost)
-    FROM Gift;
+CREATE TEMP VIEW Cost AS
+    SELECT MAX(cost) AS maxCost
+    FROM Toy;
 
-UPDATE Gift
-    SET item = "Squishmallows Squish-a-Longs - 14 Pack", 
+UPDATE Toy
+    SET name = "Squishmallows Squish-a-Longs - 14 Pack", 
         cost = 18.00
     WHERE cost IN
         (SELECT maxCost
@@ -166,5 +183,5 @@ UPDATE Gift
 
 -- Task 19 - Show changes
 SELECT *
-    FROM Gift
-    WHERE item = "Squishmallows Squish-a-Longs - 14 Pack";
+    FROM Toy
+    WHERE name = "Squishmallows Squish-a-Longs - 14 Pack";

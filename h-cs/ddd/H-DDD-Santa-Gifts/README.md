@@ -5,7 +5,7 @@ Database file: [Santa.db](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Santa.db 
 
 ## ERD
 
-![ERD 1:M:1](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/erd1.png)
+![ERD 1:M:1](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Diagrams/erd1.png)
 
 
 ## Data Dictionary
@@ -75,10 +75,10 @@ Calculate the correct value.
 10. By surname, display how many children have been naughty or nice.
 Create an output similar to the one below.
 
-| Naughty / Nice | Number of Children |
-| -------------- | ------------------ |
-| 0              | 17 |
-| 1              | 183 |
+    | Naughty / Nice | Number of Children |
+    | -------------- | ------------------ |
+    | 0              | 17 |
+    | 1              | 183 |
 
 {:start="11"}
 11. Due to increased productivity, all of the costs have decreased by 5%.
@@ -90,9 +90,9 @@ Change the price of all the toys accordingly.
 Who is getting the most, and how many will they get?
 Only include nice children to create an output similar to the one below.
 
-| childID | Forename | Surname | No of Presents |
-| ------- | -------- | ------- | -------------- |
-| 894     | Billy    | Bragg   | 7              |
+    | childID | Forename | Surname | No of Gifts |
+    | ------- | -------- | ------- | ----------- |
+    | 894     | Billy    | Bragg   | 7 |
 
 **N.B.** The result of one VIEW can be used in another VIEW.
 
@@ -126,9 +126,9 @@ Sort the names, forename and surname, alphabetically.
 19. Mrs Claus feels that Santa has been too generous again this year.
 Replace the most expensive gift(s) with the following gift:
 
-| gift                                   | cost |
-| ----                                   | ---- |
-| Squishmallows Squish-a-Longs - 14 Pack | 18.00 |
+    | gift                                   | cost |
+    | ----                                   | ---- |
+    | Squishmallows Squish-a-Longs - 14 Pack | 18.00 |
 
 {:start="20"}
 20. Write the SQL to show the modified gift records.
