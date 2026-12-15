@@ -79,7 +79,7 @@ Create an output similar to the one below.
     | 1              | 183 |
 
 10. By surname, display how many children have been naughty.
-Sort by naughtyist surname first, then alphabetically by surname
+Sort by naughtiest surname first, then alphabetically by surname
 
 
 {:start="11"}
@@ -130,7 +130,7 @@ Change everyone with your surname to show they've been naughty.
         ```
 
 {:start="18"}
-18. Display all the details from `Child`, `Gift`, and 'Toy' for all the children with your surname.
+18. Display all the details from `Child`, `Gift`, and `Toy` for all the children with your surname.
 Sort forenames alphabetically.
 
 19. Some children will get a lump of coal.

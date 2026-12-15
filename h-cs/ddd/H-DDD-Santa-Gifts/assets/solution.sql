@@ -158,12 +158,14 @@ SELECT *
 
 -- Task 19 - Most coal
 
-CREATE TEMP VIEW CoalKids (childID, coalCount) AS
-    SELECT Child.childID,
-           COUNT(*)
+CREATE TEMP VIEW CoalKids AS
+    SELECT Child.childID AS childID,
+           COUNT(*) AS coalCount
         FROM Child,
-             Gift
+             Gift,
+             Toy
         WHERE Child.childID = Gift.childID
+          AND Gift.toyID - Toy.toyID
           AND name LIKE "%coal%"
         GROUP BY Child.childID;
 
