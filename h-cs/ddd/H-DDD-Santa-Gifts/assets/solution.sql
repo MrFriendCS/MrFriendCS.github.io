@@ -61,8 +61,7 @@ SELECT nice AS [Naughty / Nice],
 
 
 -- Task 10 - Suranems and naughty / nice with count
-SELECT lastName AS Surname,
-       nice AS [Naughty / Nice],
+SELECT nice AS [Naughty / Nice],
        COUNT(*) AS [Number of Children]
     FROM Child
     GROUP BY lastName, nice;
@@ -73,15 +72,15 @@ UPDATE Toy
     SET cost = ROUND((cost * 0.95),2);
 
 
--- Task 12 - Evidence of 5% decrease
+-- Task 12 - Correct price of coal
+UPDATE Toy
+    SET cost = 0.50
+    WHERE toyID = 0;
+
+
+-- Task 13 - Evidence of changes
 SELECT *
     FROM Toy;
-
-
--- Task 13 - 5% decrease in gift Cost
-UPDATE Toy
-    SET cost = ROUND((cost * 0.95),2)
-    WHERE toyID = 0;
 
 
 -- Task 14 - Most gifts

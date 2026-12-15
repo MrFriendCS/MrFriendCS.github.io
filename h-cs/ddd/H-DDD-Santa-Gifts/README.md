@@ -72,7 +72,7 @@ Calculate the correct value.
 
 9. Display how many children have been nice, and how many have not.
 
-10. By surname, display how many children have been naughty or nice.
+10. Display how many children have been naughty or nice.
 Create an output similar to the one below.
 
     | Naughty / Nice | Number of Children |
@@ -108,7 +108,7 @@ Coal is not a gift!
 16. Santa's elves have been watching!
 Change everyone with your surname to show they've been naughty.
 
-17. Ensure that all the newly regsitered naughty children only get a `Lump of coal`.
+17. Ensure that everyone with your surname only gets a `Lump of coal`.
 Some useful code, for a sub-query, is shown below.
 
 ```sql
@@ -120,7 +120,7 @@ Some useful code, for a sub-query, is shown below.
 ```
 
 {:start="18"}
-18. Display all the details from `Child` and `Gift` of the newly naughty children.
+18. Display all the details from `Child` and `Gift` of the naughty children.
 Sort forenames alphabetically, and then childID from smallest to largest.
 
 19. Some children will get a lump of coal.
@@ -128,11 +128,11 @@ Who is getting the most, and how many lumps will they get?
 Sort the names, forename and surname, alphabetically.
 
 20. Mrs Claus feels that Santa has been too generous again this year.
-Replace the most expensive gift(s) with the following gift:
+Replace the most expensive toy(s) in the Toy table with the following toy.
 
     | gift                                   | cost |
     | ----                                   | ---- |
     | Squishmallows Squish-a-Longs - 14 Pack | 18.00 |
 
 {:start="21"}
-21. Write the SQL to show the modified gift records.
+21. Write the SQL to show the modified toy record.
