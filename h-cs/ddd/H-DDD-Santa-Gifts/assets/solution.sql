@@ -165,7 +165,7 @@ CREATE TEMP VIEW CoalKids AS
              Gift,
              Toy
         WHERE Child.childID = Gift.childID
-          AND Gift.toyID - Toy.toyID
+          AND Gift.toyID = Toy.toyID
           AND name LIKE "%coal%"
         GROUP BY Child.childID;
 
