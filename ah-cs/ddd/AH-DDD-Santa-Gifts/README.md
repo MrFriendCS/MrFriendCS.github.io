@@ -15,28 +15,39 @@ Database file: [Santa.db](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Santa.db 
 
 | Attribute | Key   | Type    | Size  | Req'd | Validation |
 | --------- | :---: | ----    | :---: | :---: | ---------- |
-| childID   | PK    | Number  |       | Y     | |
-| firstName |       | Text    | 20    | Y     | |
-| lastName  |       | Text    | 30    | Y     | |
+| childID   | PK    | Integer |       | Y     | |
+| firstName |       | Varchar | 20    | Y     | |
+| lastName  |       | Varchar | 30    | Y     | |
 | nice      |       | Boolean |       | Y     | |
-
-
-### Entity: Gift
-
-| Attribute | Key   | Type   | Size  | Req'd | Validation |
-| --------- | :---: | ----   | :---: | :---: | ---------- |
-| giftID    | PK    | Number |       | Y     | |
-| childID   | FK    | Number |       | Y     | Exists in Child table |
-| toyID     | FK    | Number |       | Y     | Exists in Toy table |
 
 
 ### Entity: Toy
 
-| Attribute | Key   | Type   | Size  | Req'd | Validation |
-| --------- | :---: | ----   | :---: | :---: | ---------- |
-| toyID     | PK    | Number |       | Y     | |
-| name      |       | Text   | 50    | Y     | |
-| cost      |       | Number |       | Y     | |
+| Attribute | Key   | Type    | Size  | Req'd | Validation |
+| --------- | :---: | ----    | :---: | :---: | ---------- |
+| toyID     | PK    | Integer |       | Y     | |
+| name      |       | Varchar | 50    | Y     | |
+| cost      |       | Float   |       | Y     | |
+
+
+### Entity: Gift
+
+| Attribute | Key   | Type    | Size  | Req'd | Validation |
+| --------- | :---: | ----    | :---: | :---: | ---------- |
+| giftID    | PK    | Integer |       | Y     | |
+| childID   | FK    | Integer |       | Y     | Exists in Child table |
+| toyID     | FK    | Integer |       | Y     | Exists in Toy table |
+
+
+### Entity: Inspection
+
+| Attribute | Key   | Type    | Size  | Req'd | Validation |
+| --------- | :---: | ----    | :---: | :---: | ---------- |
+| checkID   | PK    | Integer |       | Y     | |
+| giftID    | FK    | Integer |       | Y     | Exists in Gift table |
+| checkDate |       | Date    |       | Y     | |
+| checkTime |       | Time    |       | Y     | |
+| result    |       | Varchar | 4     | Y     | Restricted Choice: Pass, Fail |
 
 
 ## Christmas Eve, 08:35
@@ -60,16 +71,17 @@ Coal travels on a separate sleigh.
 
 ## Getting started
 
-Use a fresh personal copy of the same starting database used for National 5 and Higher.
-Leave Child, Toy and Gift unchanged.
+Leave Child, Toy, and Gift tables unchanged.
 Work in order and keep the same connection open for temporary views.
 
 
 ### Assumptions
 
-A child may have no gifts.
-A toy may appear in several parcels or none.
-Two parcels can contain the same toy for the same child.
+- A child may have no gifts.
+
+- A toy may appear in several parcels or none.
+
+- Two parcels can contain the same toy for the same child.
 
 
 ## Part 1 · Design the inspection log
@@ -110,7 +122,7 @@ Give calculated columns meaningful names.
 Use a single SELECT for each task in this section, with subqueries where appropriate.
 
 7. Display toy ID, name and cost for toys costing from £15.20 to £30 inclusive.
-Exclude toys 4 and 9 using NOT IN. Sort by decreasing cost then increasing toy ID.
+Exclude toys 4 and 9 using NOT IN. Sort by decreasing cost then increasing toyID.
 
 8. Who has Santa forgotten? Use NOT EXISTS to list the ID and full name of each nice child with no gift.
 Sort by child ID.
@@ -136,7 +148,8 @@ LEGO toys themselves may qualify. Sort by toy ID. Write a server SQL version usi
 14. List the gift IDs that have never been checked, in ascending order.
 
 15. Create a temporary view called LatestCheck containing the most recent inspection row for each inspected gift.
-Use a subquery in WHERE. Display the gift ID, check ID and result of current failures in gift ID order.
+Use a subquery in WHERE.
+Display the gift ID, check ID and result of current failures in gift ID order.
 Explain why filtering out passes before finding the highest check ID would give the wrong answer for gift 1.
 
 16. The inspector confirms that the only check for gift 11 on 23 December 2026 was typed incorrectly.
@@ -160,12 +173,19 @@ Explain the link to the outer query and why a child appears at most once.
 Run it and explain how a child on this list can still receive a gift.
 
     ```sql
-    SELECT c.childID, c.firstName, c.lastName
-        FROM Child c
-        WHERE c.nice = 1 AND EXISTS
-            (SELECT 1 FROM Gift g JOIN Inspection i ON g.giftID = i.giftID
-             WHERE g.childID = c.childID AND i.result = 'Fail')
-        ORDER BY c.childID;
+    SELECT childID,
+           firstName,
+           lastName
+        FROM Child
+        WHERE nice = 1
+          AND EXISTS
+              (SELECT 1
+                   FROM Gift,
+                        Inspection
+                   WHERE Gift.giftID = Inspection.giftID
+                     AND Gift.childID = Child.childID
+                     AND result = 'Fail')
+        ORDER BY childID ASC;
     ```
 
 
