@@ -121,6 +121,7 @@ If the counts differ, restart with a fresh copy.
 Give calculated columns meaningful names.
 Use a single SELECT for each task in this section, with subqueries where appropriate.
 
+{:start="7"}
 7. Display toy ID, name and cost for toys costing from £15.20 to £30 inclusive.
 Exclude toys 4 and 9 using NOT IN. Sort by decreasing cost then increasing toyID.
 
@@ -145,6 +146,7 @@ LEGO toys themselves may qualify. Sort by toy ID. Write a server SQL version usi
 
 ## Part 3 · The red sticker
 
+{:start="14"}
 14. List the gift IDs that have never been checked, in ascending order.
 
 15. Create a temporary view called LatestCheck containing the most recent inspection row for each inspected gift.
@@ -191,11 +193,13 @@ Run it and explain how a child on this list can still receive a gift.
 
 ## Part 4 · Clear the sleigh for take-off
 
+{:start="20"}
 20. Create a temporary view called Sleigh.
 Include only non-coal gifts for nice children whose parcel passed its latest check.
 Produce three reports.
 
-    - List gift ID, child ID, forename, surname, toy name and cost. Sort by surname, forename, child ID and gift ID, all ascending.
+    - List gift ID, child ID, forename, surname, toy name and cost.
+    Sort by surname, forename, child ID and gift ID, all ascending.
     
     - Show the parcel count and total value in pounds to two decimal places and in Norwegian kroner to the nearest kr.
     Use £1 = 12.92 kr and convert the whole total before rounding.
@@ -216,6 +220,7 @@ Use **GROUP BY and HAVING** in each answer.
 Continue in the same connection after Task 20, with the corrections from Tasks 16–18 in place.
 Keep the Task 21 tests on a separate copy.
 
+{:start="21"}
 22. **Back to the workshop.**
 Which parcels were inspected more than once? Use the full Inspection history.
 Display the gift ID and number of inspections, including the first check.
