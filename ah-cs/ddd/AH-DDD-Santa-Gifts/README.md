@@ -6,7 +6,7 @@ Database file: [Santa.db](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Santa.db 
 
 ## ERD
 
-![ERD 1:M:1](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Diagrams/erd1.png)
+![ERD 1:M:1](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Diagrams/erd2.svg)
 
 
 ## Data Dictionary
