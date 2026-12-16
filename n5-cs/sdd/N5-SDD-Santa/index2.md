@@ -27,7 +27,7 @@ This will change if the CTE approves the program.
 
 ## Design (Structure diagram)
 
-![Structure Diagram](assets/sd2.png)
+![Structure Diagram](assets/sd2.svg)
 
 
 ## Tasks
