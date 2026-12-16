@@ -47,12 +47,13 @@ Database file: [Santa.db](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Santa.db 
 
 The elves keep every inspection result.
 A parcel can pass, fall off the conveyor belt and fail its next inspection.
-A repaired parcel can pass again. Santa needs to know which gifts he can load __now__.
+A repaired parcel can pass again.
+Santa needs to know which gifts he can load **now**.
 
 Each gift is one parcel.
 Each inspection belongs to one gift.
 The elves enter checks in order and never backdate them.
-The highest __checkID for that gift__ gives its current result.
+The highest **checkID for that gift** gives its current result.
 An unchecked gift stays in the workshop.
 Coal travels on a separate sleigh.
 
@@ -62,6 +63,7 @@ Coal travels on a separate sleigh.
 Use a fresh personal copy of the same starting database used for National 5 and Higher.
 Leave Child, Toy and Gift unchanged.
 Work in order and keep the same connection open for temporary views.
+
 
 ### Assumptions
 
@@ -185,3 +187,33 @@ Compare your table definition with the design. Record expected and actual result
 Check the final count and value independently.
 Evaluate fitness for purpose and accuracy of output separately.
 Recommend one improvement to the way the elves record checks.
+
+
+## Part 5 · Mrs Claus asks for a final report
+
+The sleigh is ready, but Mrs Claus wants to know where the elves spent their time and money.
+Use **GROUP BY and HAVING** in each answer.
+Continue in the same connection after Task 20, with the corrections from Tasks 16–18 in place.
+Keep the Task 21 tests on a separate copy.
+
+22. **Back to the workshop.**
+Which parcels were inspected more than once? Use the full Inspection history.
+Display the gift ID and number of inspections, including the first check.
+Show the most frequently checked parcels first, then sort by increasing gift ID.
+
+23. **Four busy benches.**
+The four benches can each pass one parcel per minute.
+On 23 December 2026, between 16:00 and 16:05 inclusive, at which times did the elves record exactly four passes in the same minute? Display the time and number of passes in chronological order. Explain which conditions belong in WHERE and which belong in HAVING.
+
+24. **High-value loads.**
+Using the Sleigh view, find the toy names that appear on at least 20 parcels and account for at least £600 in total.
+Display the toy name, parcel count and combined cost rounded to two decimal places.
+Sort by decreasing total cost, then alphabetically by toy name.
+
+25. **Above-average presents.**
+Santa wants to know which children have at least three parcels on the main sleigh and a mean parcel cost above the mean for all parcels on that sleigh.
+Use a subquery in HAVING to calculate the overall mean.
+Include every parcel in that calculation, even if its recipient has fewer than three parcels.
+Compare the unrounded means.
+Display child ID, forename, surname, parcel count and mean cost rounded to two decimal places.
+Sort by decreasing displayed mean, then increasing child ID.

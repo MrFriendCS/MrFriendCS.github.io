@@ -631,3 +631,35 @@ Foreign key check returned no rows.
 | --- |
 | 20 |
 
+## Task 22 
+
+| giftID | inspections |
+| --- | --- |
+| 5 | 3 |
+| 1 | 2 |
+| 16 | 2 |
+
+## Task 23 
+
+| checkTime | checksPassed |
+| --- | --- |
+| 16:01 | 4 |
+| 16:02 | 4 |
+| 16:05 | 4 |
+
+## Task 24 
+
+| name | parcels | totalCost |
+| --- | --- | --- |
+| Barbie Estate Dolls House and 3 Dolls | 24 | 3600.0 |
+| Furby Purple Interactive Toy Plush | 23 | 1034.77 |
+| Teenage Mutant Ninja Turtles Pizza Delivery Van | 24 | 719.76 |
+| MGA's Miniverse - Make it Mini Food: Dine | 25 | 624.75 |
+| Bitzee Interactive Digital Pet | 23 | 601.45 |
+
+## Task 25 
+
+| childID | firstName | lastName | parcels | meanCost |
+| --- | --- | --- | --- | --- |
+| 56 | Seumas | Wright | 6 | 35.31 |
+

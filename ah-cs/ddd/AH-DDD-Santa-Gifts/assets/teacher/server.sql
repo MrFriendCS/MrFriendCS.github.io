@@ -5,7 +5,12 @@ CREATE DATABASE SleighPractice;
 DROP DATABASE SleighPractice;
 
 -- Task 13. In a server database containing Toy, before changes.
-SELECT toyID, name, cost
-FROM Toy
-WHERE cost > ANY (SELECT cost FROM Toy WHERE name LIKE 'LEGO%')
-ORDER BY toyID;
+SELECT toyID,
+       name,
+       cost
+    FROM Toy
+    WHERE cost > ANY
+          (SELECT cost
+               FROM Toy
+               WHERE name LIKE 'LEGO%')
+    ORDER BY toyID ASC;

@@ -119,6 +119,17 @@ Compare the Inspection definition in sqlite_master with the dictionary. Check th
 
 **Improvement.** If elves enter checks late, the highest ID may refer to an older event. Validate dates and times, then select the latest event by date, time and finally ID to break ties. Preserve a correction history if supervisors need an audit trail.
 
+### 22–25 · Further practice with HAVING
+
+Use the corrected inspection history and the Sleigh view from Task 20. These four queries are read-only. If the connection has closed, rerun the model solution in order on a fresh copy.
+
+| Task | Expected result | Teaching point |
+| --- | --- | --- |
+| 22 | Gift 5 has three checks. Gifts 1 and 16 have two each. | Count all checks, including the first. LatestCheck would give one row per inspected gift. |
+| 23 | 16:01, 16:02 and 16:05 each have four passes. | WHERE selects the date, time range and passing records before grouping. HAVING tests the count for each minute. The correction to gift 11 matters at 16:02. |
+| 24 | Five toy names qualify. The largest total is £3,600 for 24 dolls houses. | Both group tests must hold. The wooden pizzas meet the count threshold but total only £122.59. The 18 shark playsets cost £810 but miss the count threshold. |
+| 25 | Only Seumas Wright, child 56, qualifies. His six parcels average £35.31 against a sleigh mean of approximately £34.34. | Divide £12,327.49 by 359 for the overall mean. Averaging the children’s means would give each child equal weight regardless of parcel count. Compare before rounding. |
+
 ## Course links
 
-[Advanced Higher Computing Science course specification, version 5.0](https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-computing-science.pdf), printed pages 6–15. Tasks 1–4 cover requirements, relationships, participation, surrogate keys, the dictionary and query design. Tasks 5–6 address DDL and checking the implementation. Tasks 7–20 cover DML, HAVING, IN, NOT, BETWEEN, ANY, EXISTS, subqueries and explaining SQL. Task 21 covers testing and evaluation. This is a DDD exercise, with the server-only syntax treated as written work.
+[Advanced Higher Computing Science course specification, version 5.0](https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-computing-science.pdf), printed pages 6–15. Tasks 1–4 cover requirements, relationships, participation, surrogate keys, the dictionary and query design. Tasks 5–6 address DDL and checking the implementation. Tasks 7–20 cover DML, HAVING, IN, NOT, BETWEEN, ANY, EXISTS, subqueries and explaining SQL. Task 21 covers testing and evaluation. Tasks 22–25 extend HAVING from a simple count to a comparison with a subquery. This is a DDD exercise, with the server-only syntax treated as written work.
