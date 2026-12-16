@@ -90,7 +90,9 @@ SELECT *
 
 CREATE TEMP VIEW NiceKids AS
     SELECT Child.childID AS childID,
-           COUNT(*) AS giftCount
+           firstName AS Forename,
+           lastName AS Surname,
+           COUNT(*) AS [No of Gifts]
         FROM Child,
              Gift
         WHERE Child.childID = Gift.childID
@@ -98,18 +100,18 @@ CREATE TEMP VIEW NiceKids AS
         GROUP BY Child.childID;
 
 CREATE TEMP VIEW MaxGift AS
-    SELECT MAX(giftCount) AS maxGift
+    SELECT MAX([No of Gifts]) AS maxGift
         FROM NiceKids;
 
-SELECT Child.childID AS childID,
-       firstName AS Forename,
-       lastName AS Surname,
-       maxGift AS [No of Gifts]
-    FROM Child, NiceKids, MaxGift
-    WHERE Child.childID = NiceKids.childID
-      AND NiceKids.giftCount = maxGift
-    ORDER BY firstName ASC, 
-             lastName ASC;
+SELECT childID,
+       Forename,
+       Surname,
+       [No of Gifts]
+    FROM NiceKids,
+         MaxGift
+    WHERE [No of Gifts] = maxGift
+    ORDER BY Forename ASC, 
+             Surname ASC;
 
 
 -- Task 15 - Everyone gets a gift?

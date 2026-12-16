@@ -94,13 +94,31 @@ Correct this error.
 
 14. By chance, some children get more presents than others.
 Who is getting the most, and how many will they get?
-Only include nice children to create an output similar to the one below.
+Only include nice childrem
 
-    | childID | Forename | Surname | No of Gifts |
-    | ------- | -------- | ------- | ----------- |
-    | 894     | Billy    | Bragg   | 7 |
+    1. Create an output similar to the one below.
 
-    __N.B.__ The result of one VIEW can be used in another VIEW.
+        | childID | Forename | Surname    | No of Gifts |
+        | ------- | -------- | -------    | ----------- |
+        | 894     | Billy    | Bragg      | 7 |
+        | 739     | Paddy    | McAloon    | 7 |
+        | 421     | Jimmy    | Somerville | 6 |
+        | ...     | ...      | ...        | ... |
+
+    2. Create an output similar to the one below.
+    
+        | maxGifts |
+        | -------- | 
+        | 7 |
+
+    3. Create a final output similar to the one below.
+    
+        | childID | Forename | Surname    | No of Gifts |
+        | ------- | -------- | -------    | ----------- |
+        | 894     | Billy    | Bragg      | 7 |
+        | 739     | Paddy    | McAloon    | 7 |
+    
+    **N.B.** The result of one VIEW can be used in another VIEW.
 
 {:start="15"}
 15. Will every child get a gift?
@@ -137,7 +155,7 @@ Sort forenames alphabetically.
 Who is getting the most, and how many lumps will they get?
 Sort the names, forename and surname, alphabetically.
 
-__N.B.__ Two VIEWs could be useful.
+**N.B.** Two VIEWs could be useful.
 
 {:start="20"}
 20. Mrs Claus feels that Santa has been too generous again this year.
@@ -147,7 +165,7 @@ Replace the most expensive toy(s) in the Toy table with the following toy.
     | ----                                   | ---- |
     | Squishmallows Squish-a-Longs - 14 Pack | 18.00 |
 
-    __N.B.__ A sub-query could be useful.
+    **N.B.** A sub-query could be useful.
 
 {:start="21"}
 21. Write the SQL to show the modified toy record.

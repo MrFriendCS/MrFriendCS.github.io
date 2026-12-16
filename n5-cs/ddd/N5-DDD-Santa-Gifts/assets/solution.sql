@@ -86,7 +86,9 @@ SELECT *
 SELECT Child.childID,
        firstName,
        lastName
-    FROM Child, Gift, Toy
+    FROM Child,
+         Gift,
+         Toy
     WHERE Child.childID = Gift.childID
       AND Gift.toyID = Toy.toyID
       AND name = "Chad Valley Wooden Pizza"
@@ -94,7 +96,8 @@ SELECT Child.childID,
 
 
 -- Task 15 - Same surname gifts - Surname will be different
-SELECT childID, firstName
+SELECT childID,
+       firstName
     FROM Child
     WHERE lastName = "Friend"
     ORDER BY firstName ASC;
