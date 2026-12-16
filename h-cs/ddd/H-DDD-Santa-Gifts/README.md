@@ -94,7 +94,7 @@ Correct this error.
 
 14. By chance, some children get more presents than others.
 Who is getting the most, and how many will they get?
-Only include nice childrem
+Only include nice children.
 
     1. Create an output similar to the one below.
 

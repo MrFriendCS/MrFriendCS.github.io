@@ -42,8 +42,10 @@ SELECT ROUND(SUM(cost) * 12.92, 0) AS [Cost (NOK)]
 
 
 -- Task 7 - Check estimated cost
-SELECT ROUND(AVG(cost), 2) As Average
-    FROM Toy;
+SELECT ROUND(AVG(cost), 2) As [Average Cost]
+    FROM Toy,
+         Gift
+    WHERE Toy.toyID = Gift.toyID;
 
 
 -- Task 8 - Surnames with count
@@ -100,7 +102,7 @@ CREATE TEMP VIEW NiceKids AS
         GROUP BY Child.childID;
 
 CREATE TEMP VIEW MaxGift AS
-    SELECT MAX([No of Gifts]) AS maxGift
+    SELECT MAX([No of Gifts]) AS maxGifts
         FROM NiceKids;
 
 SELECT childID,
@@ -109,7 +111,7 @@ SELECT childID,
        [No of Gifts]
     FROM NiceKids,
          MaxGift
-    WHERE [No of Gifts] = maxGift
+    WHERE [No of Gifts] = maxGifts
     ORDER BY Forename ASC, 
              Surname ASC;
 
