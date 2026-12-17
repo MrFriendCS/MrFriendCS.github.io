@@ -43,10 +43,10 @@
             <mxPoint x="450" y="50" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="LplcX5nncGiQ1QXPRfZa-0" value="receives" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="zV5MsPOttA1xsAj2RkOJ-1">
+        <mxCell id="LplcX5nncGiQ1QXPRfZa-0" value="receives" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="zV5MsPOttA1xsAj2RkOJ-1" vertex="1">
           <mxGeometry x="270" y="200" width="60" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="l31YIiq5uDwO_wT8vmyj-0" value="is" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="zV5MsPOttA1xsAj2RkOJ-1">
+        <mxCell id="l31YIiq5uDwO_wT8vmyj-0" value="contains" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="zV5MsPOttA1xsAj2RkOJ-1" vertex="1">
           <mxGeometry x="510" y="200" width="60" height="30" as="geometry" />
         </mxCell>
       </root>
@@ -84,13 +84,13 @@
         <mxCell id="WlTA9VhL2ZeUAoT-Du12-0" value="Inspection" style="shape=ext;margin=3;double=1;whiteSpace=wrap;html=1;align=center;" parent="TD8KUJUVf4Dfrx9JQl3U-1" vertex="1">
           <mxGeometry x="360" y="400" width="120" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="m1tZR3JLR_zsk3Ty0qe5-0" value="receives" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="TD8KUJUVf4Dfrx9JQl3U-1">
+        <mxCell id="m1tZR3JLR_zsk3Ty0qe5-0" value="receives" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="TD8KUJUVf4Dfrx9JQl3U-1" vertex="1">
           <mxGeometry x="260" y="240" width="60" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="m1tZR3JLR_zsk3Ty0qe5-1" value="undergoes" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="TD8KUJUVf4Dfrx9JQl3U-1">
+        <mxCell id="m1tZR3JLR_zsk3Ty0qe5-1" value="undergoes" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="TD8KUJUVf4Dfrx9JQl3U-1" vertex="1">
           <mxGeometry x="420" y="320" width="70" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="m1tZR3JLR_zsk3Ty0qe5-2" value="is" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="TD8KUJUVf4Dfrx9JQl3U-1">
+        <mxCell id="m1tZR3JLR_zsk3Ty0qe5-2" value="contains" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="TD8KUJUVf4Dfrx9JQl3U-1" vertex="1">
           <mxGeometry x="520" y="240" width="60" height="30" as="geometry" />
         </mxCell>
       </root>
