@@ -1,7 +1,8 @@
 CREATE TABLE Toy (
     toyID INT NOT NULL,
-    name VARCHAR(50) NOT NULL,
-    cost FLOAT NOT NULL,
+    name VARCHAR(60) NOT NULL,
+    cost FLOAT NOT NULL
+        CHECK (cost >= 0.0),
     PRIMARY KEY (toyID)
 );
 
