@@ -1,6 +1,6 @@
 # Title: N5 DDD Santa Gifts Create DB
 # Author: Mr Friend
-# Date: 10 May 2026
+# Date: 17 Dec 2027
 
 # Get extra code
 import sqlite3
@@ -38,10 +38,10 @@ def childTable():
         
         # SQL query
         createTable = '''CREATE TABLE Child (
-        childID INT NOT NULL,
-        firstName VARCHAR(20),
-        lastName VARCHAR(30),
-        nice BOOLEAN,
+        childID INTEGER NOT NULL,
+        firstName VARCHAR(20) NOT NULL,
+        lastName VARCHAR(30) NOT NULL,
+        nice BOOLEAN NOT NULL,
         PRIMARY KEY (childID)
         );'''
 
@@ -133,9 +133,10 @@ def toyTable():
         
         # SQL query
         createTable = '''CREATE TABLE Toy (
-        toyID INT NOT NULL,
-        name VARCHAR(50) NOT NULL,
-        cost FLOAT NOT NULL,
+        toyID INTEGER NOT NULL,
+        name VARCHAR(60) NOT NULL,
+        cost FLOAT NOT NULL
+            CHECK (cost >= 0),
         PRIMARY KEY (toyID)
         );'''
 
@@ -216,9 +217,9 @@ def giftTable():
         
         # SQL query
         createTable = '''CREATE TABLE Gift (
-        giftID INT NOT NULL,
-        childID INT NOT NULL,
-        toyID INT NOT NULL,
+        giftID INTEGER NOT NULL,
+        childID INTEGER NOT NULL,
+        toyID INTEGER NOT NULL,
         PRIMARY KEY (giftID),
         FOREIGN KEY (childID)
             REFERENCES Child(childID),
@@ -344,7 +345,7 @@ def inspectionTable():
             checkID INTEGER NOT NULL,
             giftID INTEGER NOT NULL,
             checkDate DATE NOT NULL,
-            checkTIME NOT NULL,
+            checkTIME TIME NOT NULL,
             result VARCHAR(4) NOT NULL
                 CHECK (result IN ("Pass", "Fail")),
             PRIMARY KEY(checkID AUTOINCREMENT),
