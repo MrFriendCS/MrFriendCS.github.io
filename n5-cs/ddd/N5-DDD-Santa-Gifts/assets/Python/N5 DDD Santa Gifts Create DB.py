@@ -317,6 +317,97 @@ def errorCheck():
     conn.close()
 
 
+def inspectionTable():
+    
+    # Create a connection to a database
+    # Creates a new database file, if it doesn’t exist
+    conn = sqlite3.connect('../Santa.db')
+
+    # Create a database cursor
+    cursor = conn.cursor()
+    
+
+    def dropTable():
+        
+        # SQL query
+        dropTable = '''
+        DROP TABLE IF EXISTS Inspection;
+        '''
+
+        # Drop the table
+        cursor.execute(dropTable)
+
+    def createTable():
+        
+        # SQL query
+        createTable = """CREATE TABLE Inspection (
+            checkID INTEGER NOT NULL,
+            giftID INTEGER NOT NULL,
+            checkDate DATE NOT NULL,
+            checkTIME NOT NULL,
+            result VARCHAR(4) NOT NULL
+                CHECK (result IN ("Pass", "Fail")),
+            PRIMARY KEY(checkID AUTOINCREMENT),
+            FOREIGN KEY (giftID)
+                REFERENCES gift (giftID)
+        );"""
+
+        # Create the new table
+        cursor.execute(createTable)
+
+
+    def insertData():
+        
+        line = ''
+        data = []
+        values = ''
+        
+        file = open('../CSV/Inspection.csv', 'r', encoding='utf-8')
+        
+        # Read header
+        line = file.readline()
+         
+        # Read first line
+        line = file.readline()
+        
+        # Loop for each record
+        while line != '':
+            
+            # Split data
+            data = line.split(',')
+            
+            # Extract values
+            giftID = data[0].strip()
+            checkDate = data[1].strip()
+            checkTime = data[2].strip()
+            result = data[3].strip()
+            
+            # Create data
+            values = f'({giftID},"{checkDate}","{checkTime}","{result}")'
+            
+            # SQL to insert data
+            newData = 'INSERT INTO ' \
+                      + 'Inspection (giftID, checkDate, checkTime, result) ' \
+                      + f'VALUES {values};'
+            
+            # Insert new data
+            cursor.execute(newData)
+
+            # Commit the new data
+            conn.commit()
+            
+            # Read next line
+            line = file.readline()
+    
+    
+    dropTable()
+    createTable()
+    insertData()
+    
+    # Close the connection to the database
+    conn.close()
+
+
 #
 # Main program
 #
@@ -338,6 +429,10 @@ def main() -> None:
     # Check for errors
     print("4. Check for errors")
     errorCheck()
+
+    # Inpection table
+    print("5. Inspection table")
+    inspectionTable()
 
 
 # Call main()
