@@ -16,7 +16,7 @@ table = f"""CREATE TABLE {tableName} (
     checkID INTEGER NOT NULL,
     giftID INTEGER NOT NULL,
     checkDate DATE NOT NULL,
-    checkTIME NOT NULL,
+    checkTime TIME NOT NULL,
     result VARCHAR(4) NOT NULL
         CHECK (result IN ("Pass", "Fail")),
     PRIMARY KEY(checkID AUTOINCREMENT),

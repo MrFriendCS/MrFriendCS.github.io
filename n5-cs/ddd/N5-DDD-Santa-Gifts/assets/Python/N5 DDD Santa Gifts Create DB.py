@@ -1,6 +1,6 @@
 # Title: N5 DDD Santa Gifts Create DB
 # Author: Mr Friend
-# Date: 17 Dec 2027
+# Date: 17 Dec 2026
 
 # Get extra code
 import sqlite3
@@ -345,7 +345,7 @@ def inspectionTable():
             checkID INTEGER NOT NULL,
             giftID INTEGER NOT NULL,
             checkDate DATE NOT NULL,
-            checkTIME TIME NOT NULL,
+            checkTime TIME NOT NULL,
             result VARCHAR(4) NOT NULL
                 CHECK (result IN ("Pass", "Fail")),
             PRIMARY KEY(checkID AUTOINCREMENT),
