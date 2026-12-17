@@ -13,12 +13,13 @@ fileOut = open(f"../SQL/{tableName}.sql", "w", encoding="utf-8")
 # Create Table
 
 table = f"""CREATE TABLE {tableName} (
-    checkID INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    checkID INTEGER NOT NULL,
     giftID INTEGER NOT NULL,
     checkDate DATE NOT NULL,
     checkTIME NOT NULL,
     result VARCHAR(4) NOT NULL
         CHECK (result IN ("Pass", "Fail")),
+    PRIMARY KEY(checkID AUTOINCREMENT),
     FOREIGN KEY (giftID)
         REFERENCES gift (giftID)
 );"""

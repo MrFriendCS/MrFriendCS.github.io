@@ -14,9 +14,9 @@ fileOut = open(f"../SQL/{tableName}.sql", "w", encoding="utf-8")
 
 table = f"""CREATE TABLE {tableName} (
     childID INT NOT NULL,
-    firstName VARCHAR(20),
-    lastName VARCHAR(30),
-    nice BOOLEAN,
+    firstName VARCHAR(20) NOT NULL,
+    lastName VARCHAR(30) NOT NULL,
+    nice BOOLEAN NOT NULL,
     PRIMARY KEY (childID)
 );"""
 

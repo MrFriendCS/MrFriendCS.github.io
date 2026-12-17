@@ -26,7 +26,7 @@ Database file: [Santa.db](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Santa.db 
 | Attribute | Key   | Type    | Size  | Req'd | Validation |
 | --------- | :---: | ----    | :---: | :---: | ---------- |
 | toyID     | PK    | Integer |       | Y     | |
-| name      |       | Varchar | 65    | Y     | |
+| name      |       | Varchar | 60    | Y     | |
 | cost      |       | Float   |       | Y     | Range: >= 0 |
 
 
@@ -107,7 +107,8 @@ Your query must still work if the price changes.
 Compare with the unrounded mean. Sort by decreasing cost then gift ID.
 
 7. Display the ID, name and cost of every toy costing more than **at least one** toy whose name starts with LEGO.
-LEGO toys themselves may qualify. Sort by toy ID. Write a server SQL version using ANY and run an equivalent SQLite version using EXISTS. Explain whether the cheapest LEGO toy qualifies.
+LEGO toys themselves may qualify.
+Sort by toy ID.
 
 
 ## Part 2 - The red sticker
@@ -178,7 +179,6 @@ Produce three reports.
 The sleigh is ready, but Mrs Claus wants to know where the elves spent their time and money.
 Use GROUP BY and HAVING in each answer.
 Continue in the same connection after Task 14, with the corrections from Tasks 10–12 in place.
-Keep the Task 15 tests on a separate copy.
 
 {:start="15"}
 15. **Back to the workshop.**

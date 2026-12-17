@@ -1,10 +1,11 @@
 CREATE TABLE Inspection (
-    checkID INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    checkID INTEGER NOT NULL,
     giftID INTEGER NOT NULL,
     checkDate DATE NOT NULL,
     checkTIME NOT NULL,
     result VARCHAR(4) NOT NULL
         CHECK (result IN ("Pass", "Fail")),
+    PRIMARY KEY(checkID AUTOINCREMENT),
     FOREIGN KEY (giftID)
         REFERENCES gift (giftID)
 );
