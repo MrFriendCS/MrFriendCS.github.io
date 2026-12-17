@@ -2,17 +2,21 @@
 # Author: Mr Friend
 # Date: 15 Dec 2025
 
+# Initialise variable
+tableName = "Toy"
+
 # Files
-fileIn = open("../CSV/Toy.csv", "r", encoding="utf-8")
-fileOut = open("../SQL/Toy.sql", "w", encoding="utf-8")
+fileIn = open(f"../CSV/{tableName}.csv", "r", encoding="utf-8")
+fileOut = open(f"../SQL/{tableName}.sql", "w", encoding="utf-8")
 
 
 # Create Table
 
-table = """CREATE TABLE Toy (
+table = f"""CREATE TABLE {tableName} (
     toyID INT NOT NULL,
-    name VARCHAR(50) NOT NULL,
-    cost FLOAT NOT NULL,
+    name VARCHAR(60) NOT NULL,
+    cost FLOAT NOT NULL
+        CHECK (cost >= 0.0),
     PRIMARY KEY (toyID)
 );"""
 
@@ -30,7 +34,7 @@ while line != "":
     
     data = line.split(",")
     
-    fileOut.write("INSERT INTO Toy VALUES (")
+    fileOut.write(f"INSERT INTO {tableName} VALUES (")
     
     fileOut.write(       str(toyID)      + ",")  # toyID
     fileOut.write("\"" + data[0].strip() + "\",")  # name

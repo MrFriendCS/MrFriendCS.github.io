@@ -2,14 +2,17 @@
 # Author: Mr Friend
 # Date: 11 Dec 2024
 
+# Initialise variable
+tableName = "Child"
+
 # Files
-fileIn = open("../CSV/Child.csv", "r", encoding="utf-8")
-fileOut = open("../SQL/Child.sql", "w", encoding="utf-8")
+fileIn = open(f"../CSV/{tableName}.csv", "r", encoding="utf-8")
+fileOut = open(f"../SQL/{tableName}.sql", "w", encoding="utf-8")
 
 
 # Create Table
 
-table = """CREATE TABLE Child (
+table = f"""CREATE TABLE {tableName} (
     childID INT NOT NULL,
     firstName VARCHAR(20),
     lastName VARCHAR(30),
@@ -29,12 +32,12 @@ while line != "":
     
     data = line.split(",")
     
-    fileOut.write("INSERT INTO Child VALUES (")
+    fileOut.write(f"INSERT INTO {tableName} VALUES (")
     
-    fileOut.write(       data[0].strip() + ",")  # childID
+    fileOut.write(       data[0].strip() + ",")    # childID
     fileOut.write("\"" + data[1].strip() + "\",")  # firstName
     fileOut.write("\"" + data[2].strip() + "\",")  # lastName
-    fileOut.write(       data[3].strip() + ")")  # nice
+    fileOut.write(       data[3].strip() + ")")    # nice
     fileOut.write(";\n")
 
     line = fileIn.readline()

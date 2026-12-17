@@ -26,8 +26,8 @@ Database file: [Santa.db](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Santa.db 
 | Attribute | Key   | Type    | Size  | Req'd | Validation |
 | --------- | :---: | ----    | :---: | :---: | ---------- |
 | toyID     | PK    | Integer |       | Y     | |
-| name      |       | Varchar | 50    | Y     | |
-| cost      |       | Float   |       | Y     | |
+| name      |       | Varchar | 65    | Y     | |
+| cost      |       | Float   |       | Y     | Range: >= 0 |
 
 
 ### Entity: Gift
@@ -43,7 +43,7 @@ Database file: [Santa.db](../../../n5-cs/ddd/N5-DDD-Santa-Gifts/assets/Santa.db 
 
 | Attribute | Key   | Type    | Size  | Req'd | Validation |
 | --------- | :---: | ----    | :---: | :---: | ---------- |
-| checkID   | PK    | Integer |       | Y     | |
+| checkID   | PK    | Integer |       | Y     | Auto increment |
 | giftID    | FK    | Integer |       | Y     | Exists in Gift table |
 | checkDate |       | Date    |       | Y     | |
 | checkTime |       | Time    |       | Y     | |
@@ -87,7 +87,6 @@ Work in order and keep the same connection open for temporary views.
 ## Part 1 - Mrs Claus checks the bill
 
 Give calculated columns meaningful names.
-Use a single SELECT for each task in this section, with subqueries where appropriate.
 
 1. Display toy ID, name and cost for toys costing from £15.20 to £30 inclusive.
 Exclude toys 4 and 9 using NOT IN. Sort by decreasing cost then increasing toyID.
@@ -167,42 +166,36 @@ Produce three reports.
 
     - List gift ID, child ID, forename, surname, toy name and cost.
     Sort by surname, forename, child ID and gift ID, all ascending.
-    
+
     - Show the parcel count and total value in pounds to two decimal places and in Norwegian kroner to the nearest kr.
     Use £1 = 12.92 kr and convert the whole total before rounding.
-    
-    - List, in ascending order, the IDs of all gifts allocated to nice children but missing from this sleigh.
 
-15. Test the Chief Elf’s claim. On a disposable copy, test a missing date, an unknown gift and an invalid result.
-Compare your table definition with the design. Record expected and actual results for a failed check followed by a pass, a pass followed by a fail before Task 18, and an unchecked parcel.
-Check the final count and value independently.
-Evaluate fitness for purpose and accuracy of output separately.
-Recommend one improvement to the way the elves record checks.
+    - List, in ascending order, the IDs of all gifts allocated to nice children but missing from this sleigh.
 
 
 ## Part 4 - Mrs Claus asks for a final report
 
 The sleigh is ready, but Mrs Claus wants to know where the elves spent their time and money.
-Use **GROUP BY and HAVING** in each answer.
-Continue in the same connection after Task 20, with the corrections from Tasks 16–18 in place.
-Keep the Task 21 tests on a separate copy.
+Use GROUP BY and HAVING in each answer.
+Continue in the same connection after Task 14, with the corrections from Tasks 10–12 in place.
+Keep the Task 15 tests on a separate copy.
 
-{:start="16"}
-16. **Back to the workshop.**
+{:start="15"}
+15. **Back to the workshop.**
 Which parcels were inspected more than once? Use the full Inspection history.
 Display the gift ID and number of inspections, including the first check.
 Show the most frequently checked parcels first, then sort by increasing gift ID.
 
-17. **Four busy benches.**
+16. **Four busy benches.**
 The four benches can each pass one parcel per minute.
 On 23 December 2026, between 16:00 and 16:05 inclusive, at which times did the elves record exactly four passes in the same minute? Display the time and number of passes in chronological order. Explain which conditions belong in WHERE and which belong in HAVING.
 
-18. **High-value loads.**
+17. **High-value loads.**
 Using the Sleigh view, find the toy names that appear on at least 20 parcels and account for at least £600 in total.
 Display the toy name, parcel count and combined cost rounded to two decimal places.
 Sort by decreasing total cost, then alphabetically by toy name.
 
-19. **Above-average presents.**
+18. **Above-average presents.**
 Santa wants to know which children have at least three parcels on the main sleigh and a mean parcel cost above the mean for all parcels on that sleigh.
 Use a subquery in HAVING to calculate the overall mean.
 Include every parcel in that calculation, even if its recipient has fewer than three parcels.

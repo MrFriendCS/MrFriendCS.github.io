@@ -34,8 +34,8 @@ Database file: [Santa.db](assets/Santa.db "Download file")
 | Attribute | Key   | Type   | Size  | Req'd | Validation |
 | --------- | :---: | ----   | :---: | :---: | ---------- |
 | toyID     | PK    | Number |       | Y     | |
-| name      |       | Text   | 50    | Y     | |
-| cost      |       | Number |       | Y     | |
+| name      |       | Text   | 60    | Y     | |
+| cost      |       | Number |       | Y     | Range: >= 0 |
 
 
 ## Introduction

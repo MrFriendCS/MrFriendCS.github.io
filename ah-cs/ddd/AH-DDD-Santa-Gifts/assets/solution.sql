@@ -1,6 +1,8 @@
--- Santa Gifts | Advanced Higher | SQLite
--- Start with a fresh copy of Santa.db. Run in order, in one connection.
--- Tasks 1–4 and 21 are in Teacher.md. Task 5 is in schema.sql.
+/*
+Title: AH DDD Santa Gifts
+Author: Mr Friend
+Date: 17 Dec 2026
+*/
 
 -- Task 1
 SELECT toyID,
