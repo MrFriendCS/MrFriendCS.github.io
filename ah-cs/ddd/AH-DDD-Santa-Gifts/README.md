@@ -84,84 +84,51 @@ Work in order and keep the same connection open for temporary views.
 - Two parcels can contain the same toy for the same child.
 
 
-## Part 1 · Design the inspection log
-
-1. State the purpose of the system.
-Give one requirement each for Santa and Mrs Claus.
-Group the functional requirements under input, process and output.
-Identify one boundary and one constraint.
-
-2. Study this extract from the inspection log.
-Draw the four-entity ERD with attributes, keys, strong and weak entities, named relationships, cardinality and participation. Explain what the absence of a line from gift 15 tells you and why two results for gift 1 are allowed.
-
-   ![Gift 1 links to checks 1 and 399. Gift 5 links to checks 5 and 400.
-   Gift 15 has no link.](assets/occurrences.svg)
-
-3. Produce a data dictionary for all four tables.
-Use the existing definitions for the first three.
-For Inspection, the database generates a unique integer checkID.
-Each row must reference an existing gift and record a date, a time and a result of exactly Pass or Fail.
-Explain why giftID alone would make a poor primary key.
-Identify a surrogate key.
-
-4. Design the query for Task 10 before writing SQL.
-Show the source tables, links, fields, row criteria, calculation, grouping, group criteria and sort order.
-
-5. Write the SQL to create Inspection with the constraints in Task 3.
-If Inspection is already supplied, test your design under the name PracticeInspection, then drop **only** PracticeInspection. Otherwise create Inspection and run [data.sql](assets/data.sql) once. Separately, write the server SQL to create and later drop an empty practice database called SleighPractice. Do not run these server commands in SQLite.
-
-6. Count the records in each table.
-You should have 200 children, 20 toys, 400 gifts and 402 inspections.
-Check for broken foreign key links.
-If the counts differ, restart with a fresh copy.
-
-
-## Part 2 · Mrs Claus checks the bill
+## Part 1 - Mrs Claus checks the bill
 
 Give calculated columns meaningful names.
 Use a single SELECT for each task in this section, with subqueries where appropriate.
 
-{:start="7"}
-7. Display toy ID, name and cost for toys costing from £15.20 to £30 inclusive.
+1. Display toy ID, name and cost for toys costing from £15.20 to £30 inclusive.
 Exclude toys 4 and 9 using NOT IN. Sort by decreasing cost then increasing toyID.
 
-8. Who has Santa forgotten? Use NOT EXISTS to list the ID and full name of each nice child with no gift.
+2. Who has Santa forgotten? Use NOT EXISTS to list the ID and full name of each nice child with no gift.
 Sort by child ID.
 
-9. The first box holds gifts 1 to 10 inclusive.
+3. The first box holds gifts 1 to 10 inclusive.
 Use a subquery to list the ID and name of every toy absent from that box, in toy ID order.
 
-10. Mrs Claus wants to check generous allocations.
+4. Mrs Claus wants to check generous allocations.
 For nice children with at least five gifts worth at least £150 **in total**, display child ID, forename, surname, number of gifts and total cost rounded to two decimal places. Sort highest total first, then by child ID. Include all allocations regardless of inspection status.
 
-11. Display the ID, name and cost of every toy sharing the highest catalogue price. Sort by toy ID.
+5. Display the ID, name and cost of every toy sharing the highest catalogue price. Sort by toy ID.
 Your query must still work if the price changes.
 
-12. Show the gift ID, toy name and cost of each gift costing more than the mean cost of all 400 gifts, including coal.
+6. Show the gift ID, toy name and cost of each gift costing more than the mean cost of all 400 gifts, including coal.
 Compare with the unrounded mean. Sort by decreasing cost then gift ID.
 
-13. Display the ID, name and cost of every toy costing more than **at least one** toy whose name starts with LEGO.
+7. Display the ID, name and cost of every toy costing more than **at least one** toy whose name starts with LEGO.
 LEGO toys themselves may qualify. Sort by toy ID. Write a server SQL version using ANY and run an equivalent SQLite version using EXISTS. Explain whether the cheapest LEGO toy qualifies.
 
 
-## Part 3 · The red sticker
+## Part 2 - The red sticker
 
-{:start="14"}
-14. List the gift IDs that have never been checked, in ascending order.
+{:start="8"}
+8. List the gift IDs that have never been checked, in ascending order.
 
-15. Create a temporary view called LatestCheck containing the most recent inspection row for each inspected gift.
+9. Create a temporary view called LatestCheck containing the most recent inspection row for each inspected gift.
 Use a subquery in WHERE.
 Display the gift ID, check ID and result of current failures in gift ID order.
 Explain why filtering out passes before finding the highest check ID would give the wrong answer for gift 1.
 
-16. The inspector confirms that the only check for gift 11 on 23 December 2026 was typed incorrectly.
+10. The inspector confirms that the only check for gift 11 on 23 December 2026 was typed incorrectly.
 Correct the result to Pass and display the complete record.
 
-17. An elf scanned the wrong barcode at 08:30 on 24 December 2026.
+11. An elf scanned the wrong barcode at 08:30 on 24 December 2026.
 Delete only that inspection for gift 19.
 Display its remaining history and explain its current status.
 
-18. The elves hand you two new results.
+12. The elves hand you two new results.
 Add both without supplying check IDs.
 Use LatestCheck to show the gift ID, check ID, time and result for current checks made on 24 December 2026 between 08:00 and 08:50 inclusive, earliest first.
 
@@ -170,7 +137,7 @@ Use LatestCheck to show the gift ID, check ID, time and result for current check
     | 5    | 2026-12-24 | 08:40 | Pass |
     | 15   | 2026-12-24 | 08:50 | Pass |
 
-19. Before running the following query, predict what it reports.
+13. Before running the following query, predict what it reports.
 Explain the link to the outer query and why a child appears at most once.
 Run it and explain how a child on this list can still receive a gift.
 
@@ -191,10 +158,10 @@ Run it and explain how a child on this list can still receive a gift.
     ```
 
 
-## Part 4 · Clear the sleigh for take-off
+## Part 3 - Clear the sleigh for take-off
 
-{:start="20"}
-20. Create a temporary view called Sleigh.
+{:start="14"}
+14. Create a temporary view called Sleigh.
 Include only non-coal gifts for nice children whose parcel passed its latest check.
 Produce three reports.
 
@@ -206,36 +173,36 @@ Produce three reports.
     
     - List, in ascending order, the IDs of all gifts allocated to nice children but missing from this sleigh.
 
-21. Test the Chief Elf’s claim. On a disposable copy, test a missing date, an unknown gift and an invalid result.
+15. Test the Chief Elf’s claim. On a disposable copy, test a missing date, an unknown gift and an invalid result.
 Compare your table definition with the design. Record expected and actual results for a failed check followed by a pass, a pass followed by a fail before Task 18, and an unchecked parcel.
 Check the final count and value independently.
 Evaluate fitness for purpose and accuracy of output separately.
 Recommend one improvement to the way the elves record checks.
 
 
-## Part 5 · Mrs Claus asks for a final report
+## Part 4 - Mrs Claus asks for a final report
 
 The sleigh is ready, but Mrs Claus wants to know where the elves spent their time and money.
 Use **GROUP BY and HAVING** in each answer.
 Continue in the same connection after Task 20, with the corrections from Tasks 16–18 in place.
 Keep the Task 21 tests on a separate copy.
 
-{:start="21"}
-22. **Back to the workshop.**
+{:start="16"}
+16. **Back to the workshop.**
 Which parcels were inspected more than once? Use the full Inspection history.
 Display the gift ID and number of inspections, including the first check.
 Show the most frequently checked parcels first, then sort by increasing gift ID.
 
-23. **Four busy benches.**
+17. **Four busy benches.**
 The four benches can each pass one parcel per minute.
 On 23 December 2026, between 16:00 and 16:05 inclusive, at which times did the elves record exactly four passes in the same minute? Display the time and number of passes in chronological order. Explain which conditions belong in WHERE and which belong in HAVING.
 
-24. **High-value loads.**
+18. **High-value loads.**
 Using the Sleigh view, find the toy names that appear on at least 20 parcels and account for at least £600 in total.
 Display the toy name, parcel count and combined cost rounded to two decimal places.
 Sort by decreasing total cost, then alphabetically by toy name.
 
-25. **Above-average presents.**
+19. **Above-average presents.**
 Santa wants to know which children have at least three parcels on the main sleigh and a mean parcel cost above the mean for all parcels on that sleigh.
 Use a subquery in HAVING to calculate the overall mean.
 Include every parcel in that calculation, even if its recipient has fewer than three parcels.

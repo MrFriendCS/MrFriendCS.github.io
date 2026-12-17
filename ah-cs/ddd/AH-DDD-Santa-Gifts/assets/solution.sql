@@ -1,25 +1,8 @@
 -- Santa Gifts | Advanced Higher | SQLite
 -- Start with a fresh copy of Santa.db. Run in order, in one connection.
 -- Tasks 1–4 and 21 are in Teacher.md. Task 5 is in schema.sql.
-PRAGMA foreign_keys = ON;
 
--- Task 6
-SELECT COUNT(*) AS Children
-    FROM Child;
-
-SELECT COUNT(*) AS Toys
-    FROM Toy;
-
-SELECT COUNT(*) AS Gifts
-    FROM Gift;
-
-SELECT COUNT(*) AS Inspections
-    FROM Inspection;
-
-PRAGMA foreign_key_check;
-
-
--- Task 7
+-- Task 1
 SELECT toyID,
        name,
        cost
@@ -30,7 +13,7 @@ SELECT toyID,
              toyID ASC;
 
 
--- Task 8
+-- Task 2
 SELECT childID,
        firstName,
        lastName
@@ -43,7 +26,7 @@ SELECT childID,
     ORDER BY childID ASC;
 
 
--- Task 9
+-- Task 3
 SELECT toyID,
        name
     FROM Toy
@@ -54,7 +37,7 @@ SELECT toyID,
     ORDER BY toyID ASC;
 
 
--- Task 10
+-- Task 4
 SELECT Child.childID,
        firstName,
        lastName,
@@ -75,7 +58,7 @@ SELECT Child.childID,
              Child.childID ASC;
 
 
--- Task 11
+-- Task 5
 SELECT toyID,
        name,
        cost
@@ -86,7 +69,7 @@ SELECT toyID,
     ORDER BY toyID ASC;
 
 
--- Task 12
+-- Task 6
 SELECT giftID,
        name,
        cost
@@ -102,7 +85,7 @@ SELECT giftID,
              giftID ASC;
 
 
--- Task 13. See server.sql for the ANY version.
+-- Task 7
 CREATE TEMP VIEW LegoPrices AS
     SELECT cost
         FROM Toy
@@ -119,7 +102,7 @@ SELECT toyID,
     ORDER BY toyID ASC;
 
 
--- Task 14
+-- Task 8
 SELECT giftID
     FROM Gift
     WHERE NOT EXISTS
@@ -129,7 +112,7 @@ SELECT giftID
     ORDER BY giftID ASC;
 
 
--- Task 15. Find the highest check ID for each gift before filtering.
+-- Task 9. Find the highest check ID for each gift before filtering.
 CREATE TEMP VIEW LatestCheck AS
     SELECT giftID,
            checkID,
@@ -150,7 +133,7 @@ SELECT giftID,
     ORDER BY giftID ASC;
 
 
--- Task 16
+-- Task 10
 UPDATE Inspection
     SET result = 'Pass'
     WHERE giftID = 11
@@ -166,7 +149,7 @@ SELECT checkID,
     WHERE giftID = 11;
 
 
--- Task 17
+-- Task 11
 DELETE FROM Inspection
     WHERE giftID = 19
       AND checkDate = '2026-12-24'
@@ -181,7 +164,7 @@ SELECT checkID,
     WHERE giftID = 19;
 
 
--- Task 18
+-- Task 12
 INSERT INTO Inspection (giftID, checkDate, checkTime, result)
     VALUES (5, '2026-12-24', '08:40', 'Pass'),
            (15, '2026-12-24', '08:50', 'Pass');
@@ -196,7 +179,7 @@ SELECT giftID,
     ORDER BY checkTime ASC;
 
 
--- Task 19
+-- Task 13
 SELECT childID,
        firstName,
        lastName
@@ -212,7 +195,7 @@ SELECT childID,
     ORDER BY childID ASC;
 
 
--- Task 20
+-- Task 14
 CREATE TEMP VIEW Sleigh AS
     SELECT Gift.giftID,
            Child.childID,
@@ -260,7 +243,7 @@ SELECT Gift.giftID
     ORDER BY Gift.giftID ASC;
 
 
--- Task 22 - Repeated inspections
+-- Task 15 - Repeated inspections
 SELECT giftID,
        COUNT(*) AS inspections
     FROM Inspection
@@ -270,7 +253,7 @@ SELECT giftID,
              giftID ASC;
 
 
--- Task 23 - Busy inspection times
+-- Task 16 - Busy inspection times
 SELECT checkTime,
        COUNT(*) AS checksPassed
     FROM Inspection
@@ -282,7 +265,7 @@ SELECT checkTime,
     ORDER BY checkTime ASC;
 
 
--- Task 24 - High-value loads
+-- Task 17 - High-value loads
 SELECT name,
        COUNT(*) AS parcels,
        ROUND(SUM(cost), 2) AS totalCost
@@ -294,7 +277,7 @@ SELECT name,
              name ASC;
 
 
--- Task 25 - Above-average presents
+-- Task 18 - Above-average presents
 SELECT childID,
        firstName,
        lastName,
