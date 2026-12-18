@@ -1,105 +1,77 @@
-# 03 Ferry tickets
+# 03 Changing weather
 
-A group of passengers is boarding the ferry at Ardmhor.
-Click the CalMac ticket for each passenger.
-Your job is to make the ticket sprite use the passenger’s age to choose a ticket and keep a running count of each type.
-
+On the crossing from Ardmhor to Eriskay, the sea starts calm. Make the waves build to a gale and then die down again. A click on the cloud will start the weather sequence.
 
 ## Learning intentions
 
-- I am learning to use **selection** to choose what a program does based on an answer.
-- I am learning to use **variables** to keep a running count.
+- I am learning how a sprite can send a message that makes the Stage run a script.
 
+- I am learning to use a loop to change backdrops in order and use sound to control the timing.
 
 ## Success criteria
 
-- I can use an age comparison to issue a Child ticket to anyone under 16 and an Adult ticket to anyone aged 16 or over.
+- I can identify which sprite sends the `Change weather` message and where the project responds to it.
 
-- I can make the sprite announce one ticket type for each passenger and add one to the matching counter.
+- I can use one `next backdrop` block in a loop to take the sea from calm to a gale and back to calm.
 
-- I can test several passengers in a row and check the totals against my predictions.
-
+- I can make each wave sound finish before the backdrop changes again.
 
 ## Explore the starter project
 
-1. Open the starter project and select the **CalMac Ticket** sprite beneath the stage.
+1. Open the project and select the **Cloud** sprite.
+In the **Code** tab, find the script that broadcasts `Change weather` when you click the cloud.
+A broadcast is a message that another script can respond to.
 
-2. Click the ticket on the stage.
-It already asks “How old is the passenger?” Enter an age in whole years and press Enter.
+2. Select the **Stage** and open the **Backdrops** tab.
+Look through the six backdrops in order.
+Which picture shows the worst weather?
+Why do you think the choppy sea and gentle ripples appear again after it?
 
-3. Look in **Sensing** for the rounded `answer` block.
-Scratch stores the passenger’s reply here. You will compare this answer with 16.
+3. Select **Gale** in the backdrop list.
+Click the cloud on the stage.
+The sea should immediately return to **Pier**, the calm backdrop.
 
+4. With the Stage selected, open **Code**.
+Find `when I receive [Change weather]` with `switch backdrop to [Pier]` underneath.
+Add your new blocks to this Stage script.
 
-## Choose the ticket
+## Make the weather change
 
-Use these ticket rules for the simulation.
+1. From **Sound**, snap `set volume to (10) %` below `switch backdrop to [Pier]`.
+This sets the starting volume every time you click the cloud.
 
-| Passenger’s age | Message |
-| --------------- | ------- |
-| Under 16        | Child ticket |
-| 16 or over      | Adult ticket |
+2. From **Control**, add a `repeat` block underneath and set the count to **6**.
 
-1. From **Control**, snap an `if … then … else` block below the existing question.
-For its condition, take the less-than block from **Operators** and fill it in to read `answer < 16`.
+3. Inside the loop, add `next backdrop` from **Looks**.
 
-2. Inside **then**, add a timed **Looks** block to say **Child ticket** for 2 seconds.
+4. Directly below it, still inside the loop, add `play sound [Ocean Wave] until done` from **Sound**.
+Scratch will hold the current backdrop on screen while the wave plays.
 
-3. Inside **else**, add a timed **Looks** block to say **Adult ticket** for 2 seconds.
+5. At the bottom of the loop, add `change volume by (15)`.
+Each time the loop runs, this raises the volume for the next sound.
 
+## Test the crossing
 
-## Count the tickets
+Click the cloud once and let the whole sequence finish.
+Predict what the sixth change will show before you see it.
 
-1. In **Variables**, choose **Make a Variable**.
-Create a variables named **Adult**.
-Choose **For all sprites** and tick each variable so you can see the totals on the stage.
+| When     | Backdrop you should see |
+| ----     | --- |
+| Start    | Pier |
+| Change 1 | Gentle Ripples |
+| Change 2 | Choppy Sea |
+| Change 3 | Gale |
+| Change 4 | Choppy Sea 2 |
+| Change 5 | Gentle Ripples 2 |
+| Change 6 | Pier |
 
-2. Directly below each announcement, inside the same branch, add a `change [variable] by (1)` block.
-Choose the variable that matches that announcement.
+If the backdrops flash past, check that the sound block says **until done** and sits inside the loop.
+Click the cloud again to check that the sequence starts afresh.
+Save your project as evidence of your work.
 
-3. Click the ticket and enter an age.
-After the two-second announcement, check which counter changed.
-Click again to enter the next passenger.
+## Stretch challenge
 
-
-## Test your project
-
-Note the two starting totals. Click the ticket once for each passenger below. Predict the message before you enter each age.
-
-| Age | Expected message | Counter that increases by 1 |
-| --- | ---------------- | --------------------------- |
-| 15  | Child ticket     | Child |
-| 16  | Adult ticket     | Adult |
-| 70  | Adult ticket     | Adult |
-
-Check that you have one more Child ticket and two more Adult tickets than when you started. Save your project.
-
-
-## Stretch challenge — add a 65+ ticket
-
-The ferry now issues a **65+ ticket** to passengers aged 65 or over. Passengers aged 16 to 64 still receive an Adult ticket.
-
-1. Create a third variable called **65+** and tick it so its total appears on the stage.
-
-2. Find the **else** branch that currently issues every Adult ticket.
-Put a second `if … then … else` block inside it.
-This is called **nested selection**.
-Anyone who reaches this decision is already at least 16.
-
-3. Use `answer < 65` for the new condition.
-Move the Adult announcement and its counter block into the new **then** branch.
-In the new **else** branch, say **65+ ticket** for 2 seconds and increase **65+** by 1.
-
-Note the three totals, then test these passengers.
-Each click should increase exactly one counter.
-
-| Age | Expected ticket |
-| --- | --------------- |
-| 15  | Child |
-| 16  | Adult |
-| 64  | Adult |
-| 65  | 65+ |
-
-Check the changes against your starting totals.
-You should have one more Child ticket, two more Adult tickets and one more 65+ ticket.
-Save your extended project.
+The sea looks calmer after the gale, but the wave sound keeps getting louder.
+Can you make the gale sound loudest and the waves grow quieter on the return to **Pier**?
+Look at how many backdrop changes take you to the gale and how many bring you back.
+Test by watching the sea and listening with each change.
