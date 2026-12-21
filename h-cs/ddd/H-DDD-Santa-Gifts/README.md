@@ -94,12 +94,12 @@ Create an output similar to the one below.
 Sort by naughtiest surname first, then alphabetically by surname.
 Create an output similar to the one below.
 
-| Surname | Number of Children |
-| ------- | ------------------ |
-| Smith   | 6 |
-| Smyth   | 6 |
-| Jones   | 2 |
-| ...     | ... |
+    | Surname | Number of Children |
+    | ------- | ------------------ |
+    | Smith   | 6 |
+    | Smyth   | 6 |
+    | Jones   | 2 |
+    | ...     | ... |
 
 11. Due to increased productivity, all of the costs have decreased by 5%.
 Change the price of all the toys accordingly.
@@ -153,9 +153,9 @@ Change everyone with your surname to show they've been naughty.
 
 17. Ensure that everyone with your surname only gets a `Lump of coal`.
 
-    1. Create a VIEW.
+    1. Create a query to display the required childID values.
 
-    2. Use the VIEW in a subquery:
+    2. Use the query as a subquery:
 
         ```sql
         ...

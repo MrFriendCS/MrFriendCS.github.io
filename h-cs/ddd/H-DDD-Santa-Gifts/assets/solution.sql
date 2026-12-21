@@ -63,13 +63,13 @@ SELECT nice AS [Naughty / Nice],
 
 
 -- Task 10 - Naughty surnames with count
-SELECT lastName,
+SELECT lastName AS Surname,
        COUNT(*) AS [Number of Children]
     FROM Child
     WHERE nice = FALSE
     GROUP BY lastName
     ORDER BY [Number of Children] DESC,
-             lastName ASC;
+             Surname ASC;
 
 
 -- Task 11 - 5% decrease in gift Cost
