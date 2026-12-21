@@ -57,10 +57,22 @@ Ensure that all column names are meaningful.
 
 3. Display the full names of all children whose surnames start with `Mac` or `Mc`.
 Forenames are to be alphabetical.
+Create an output similar to the one below.
+
+    | Forename | Surname |
+    | -------- | ------- |
+    | Bert     | MacDonald |
+    | Cat      | McKeown |
+    | Donald   | MacNeil |
+    | ...      | ... |
 
 4. Display only the LEGO toys.
 
-5. Calculate the total cost of all the gifts.
+5. Calculate the total cost of all the gifts:
+
+    | Cost (£) |
+    | -------- |
+    | 12394.48 |
 
 6. Santa's local currency is Norwegian Kroner, with £1 = 12.92 kr.
 Display the total cost of all the toys in Kroner, rounded to 0 decimal places.
@@ -79,10 +91,16 @@ Create an output similar to the one below.
     | 1              | 183 |
 
 10. By surname, display how many children have been naughty.
-Sort by naughtiest surname first, then alphabetically by surname
+Sort by naughtiest surname first, then alphabetically by surname.
+Create an output similar to the one below.
 
+| Surname | Number of Children |
+| ------- | ------------------ |
+| Smith   | 6 |
+| Smyth   | 6 |
+| Jones   | 2 |
+| ...     | ... |
 
-{:start="11"}
 11. Due to increased productivity, all of the costs have decreased by 5%.
 Change the price of all the toys accordingly.
 
