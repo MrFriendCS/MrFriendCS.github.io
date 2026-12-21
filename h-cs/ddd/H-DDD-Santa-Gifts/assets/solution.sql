@@ -134,19 +134,21 @@ UPDATE Child
 
 
 -- Task 17 - Coal for naughty children
-CREATE TEMP VIEW Naughty AS
-    SELECT Child.childID AS childID
-        FROM Child,
-             Gift
-        WHERE Child.childId = Gift.childID
-          AND lastName = "MacNeil"
+
+-- Task 17(i)
+    SELECT childID
+        FROM Child
+        WHERE lastName = "MacNeil"
         GROUP BY Child.childID;
 
+-- Task 17(ii)
 UPDATE Gift
     SET toyID = 0
     WHERE childID IN (
-        SELECT *
-            FROM Naughty);
+        SELECT childID
+            FROM Child
+            WHERE lastName = "MacNeil"
+            GROUP BY Child.childID);
 
 
 -- Task 18 - Show changes
