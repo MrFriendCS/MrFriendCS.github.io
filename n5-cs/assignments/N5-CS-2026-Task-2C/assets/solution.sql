@@ -28,3 +28,17 @@ SELECT customerName,
       AND sessionType = "birthday party"
       AND bookingDate >= "2026-01-01"
       AND bookingDate <= "2026-01-31";
+
+
+-- Q2e - Info only
+SELECT bookingID,
+       sessionType,
+       area,
+       Customer.customerID
+FROM Booking,
+     Customer
+WHERE Customer.customerID = Booking.customerID
+      AND (area = 'adventure' 
+        OR area = 'soft')
+ORDER BY bookingDate DESC;
+
