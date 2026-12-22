@@ -59,7 +59,7 @@ Not enough data for analysis.
 
 ## Program design (structure diagram)
 
-![Structure Diagram](assets/sd.svg)
+![Structure Diagram](assets/Diagrams/sd.svg)
 
 
 **1c** Using the problem description and the program design, implement the program in a language of your choice. 
