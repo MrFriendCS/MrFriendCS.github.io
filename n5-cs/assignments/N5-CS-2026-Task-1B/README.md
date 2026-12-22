@@ -28,7 +28,7 @@ For any analysis of the data to be worthwhile, a total of at least 10 cm of snow
 
 #### Example 1
 
-'''
+```
 Enter snowfall (in cm): 10.5
 Enter snowfall (in cm): 0.3
 Enter snowfall (in cm): 12.0
@@ -83,16 +83,15 @@ Not enough data for analysis.
 
 ```
     Expected output
+    ---------------
 
-    …………………………………………………………………………………
+    The number of days snowfall lasted was: _____
 
-    The number of days snowfall lasted was: …………
+    _____ days were not included in the calculations
 
-    ………… days were not included in the calculations
+    The _____ stored measurements were as follows: 
 
-    The ………… stored measurements were as follows: 
-
-    The average of the stored measurements is: ……………
+    The average of the stored measurements is: _____
 ```
 
 
