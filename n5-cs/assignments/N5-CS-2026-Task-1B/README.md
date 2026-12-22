@@ -59,7 +59,7 @@ Not enough data for analysis.
 
 ## Program design (structure diagram)
 
-![structure diagram](assets/sd.svg)
+![Structure Diagram](assets/sd.svg)
 
 
 **1c** Using the problem description and the program design, implement the program in a language of your choice. 
@@ -89,7 +89,11 @@ The number of days snowfall lasted was: _____
 
 _____ days were not included in the calculations
 
-The _____ stored measurements were as follows: 
+The _____ stored measurements were as follows:
+
+
+
+
 
 The average of the stored measurements is: _____
 ```

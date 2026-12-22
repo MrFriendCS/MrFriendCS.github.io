@@ -2,7 +2,7 @@
 # Author: Mr Friend
 # Date: 16 Jan 2026
 
-# intialise variables
+# initialise variables
 snowfall = -1.0
 snowfalls = []
 snowfallTotal = 0.0
