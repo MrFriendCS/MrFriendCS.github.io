@@ -2,10 +2,14 @@
 
 
 -- Q2d(i)
-SELECT customerName, email, telephone
-    FROM Customer, Booking
+SELECT customerName,
+       email,
+       telephone
+    FROM Customer,
+         Booking
     WHERE Customer.customerID = Booking.customerID
-      AND children = 20
+      AND sessionType = "birthday party"
+      AND children >= 20
     ORDER BY children DESC;
 
 
@@ -15,9 +19,12 @@ INSERT INTO Booking
 
 
 -- Q2d(iii)
-SELECT customerName, email
-    FROM Customer, Booking
+SELECT customerName,
+       email
+    FROM Customer,
+         Booking
     WHERE Customer.customerID = Booking.customerID
+      AND member = TRUE
       AND sessionType = "birthday party"
       AND bookingDate >= "2026-01-01"
       AND bookingDate <= "2026-01-31";
