@@ -81,18 +81,18 @@ Print evidence of your program code.  (***15 marks***)
 
 (***2 marks***)
 
-    ```
-    Expected output
-    ---------------
+```
+Expected output
+---------------
 
-    The number of days snowfall lasted was: _____
+The number of days snowfall lasted was: _____
 
-    _____ days were not included in the calculations
+_____ days were not included in the calculations
 
-    The _____ stored measurements were as follows: 
+The _____ stored measurements were as follows: 
 
-    The average of the stored measurements is: _____
-    ```
+The average of the stored measurements is: _____
+```
 
 
 **1e** With reference to your code, evaluate your program by commenting on the following:
