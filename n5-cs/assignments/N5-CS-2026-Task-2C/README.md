@@ -1,7 +1,7 @@
 # N5 CS 2026 Task 2 Part C
 
 
-File: [AdventureWorld.db](assets/AdventureWorld.db "Download file")
+File: [AdventureWorld.db](assets/Diagrams/AdventureWorld.db "Download file")
 
 
 ## Introduction
