@@ -64,9 +64,9 @@ Not enough data for analysis.
 
 **1c** Using the problem description and the program design, implement the program in a language of your choice. 
 
-    Ensure the program matches the design given.
+Ensure the program matches the design given.
 
-    Print evidence of your program code.  (***15 marks***)
+Print evidence of your program code.  (***15 marks***)
 
 
 **1d** Complete the expected output below for the following normal test data:
@@ -81,7 +81,7 @@ Not enough data for analysis.
 
 (***2 marks***)
 
-```
+    ```
     Expected output
     ---------------
 
@@ -92,7 +92,7 @@ Not enough data for analysis.
     The _____ stored measurements were as follows: 
 
     The average of the stored measurements is: _____
-```
+    ```
 
 
 **1e** With reference to your code, evaluate your program by commenting on the following:
