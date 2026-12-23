@@ -13,3 +13,12 @@
 | 2021 | [QP](AH-CS-2021-QP.pdf "2021 QP") | [MI](AH-CS-2021-MI.pdf "2021 MI") |
 | 2019 | [QP](AH-CS-2019-QP.pdf "2019 QP") | [MI](AH-CS-2019-MI.pdf "2019 MI") |
 | 2018 | [QP](AH-CS-2018-QP.pdf "2018 QP") | [MI](AH-CS-2018-MI.pdf "2018 MI") |
+
+
+## Specimen Papers
+
+| Year | QP                                          | MI  |
+| ---- | ---                                         | --- |
+| 2024 | [QP](AH-CS-2024S-QP.pdf "2024 Specimen QP") | [MI](AH-CS-2024S-MI.pdf "2024 Specimen MI") |
+| 2021 | [QP](AH-CS-2021S-QP.pdf "2021 Specimen QP") | [MI](AH-CS-2021S-MI.pdf "2021 Specimen MI") |
+| 2017 | [QP](AH-CS-2017S-QP.pdf "2017 Specimen QP") | [MI](AH-CS-2017S-MI.pdf "2017 Specimen MI") |
