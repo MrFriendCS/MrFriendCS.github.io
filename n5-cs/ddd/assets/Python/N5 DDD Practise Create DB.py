@@ -1,6 +1,6 @@
 # Title: N5 DDD Practise Create DB
 # Author: Mr Friend
-# Date: 10 May 2026
+# Date: 24 Dec 2026
 
 # Get extra code
 import sqlite3
@@ -11,7 +11,7 @@ def petTable():
     def dropTable():
         
         # SQL query
-        dropTable = '''
+        dropTable: str = '''
         DROP TABLE IF EXISTS Pet;
         '''
 
@@ -22,12 +22,12 @@ def petTable():
     def createTable():
         
         # SQL query
-        createTable = '''CREATE TABLE Pet (
+        createTable: str = '''CREATE TABLE Pet (
         petID INTEGER NOT NULL
             CHECK(petID >= 1),
-        name TEXT NOT NULL,
+        name VARCHAR(30) NOT NULL,
         species TEXT NOT NULL,
-        dob TEXT CHECK(dob LIKE "____-__-__"),
+        dob DATE CHECK(dob LIKE "____-__-__"),
         PRIMARY KEY(petID)
         );'''
 
@@ -37,9 +37,14 @@ def petTable():
 
     def insertData():
         
-        line = ''
-        data = []
-        values = ''
+        line: str = ''
+        data: list[str] = ['' for _ in range(4)]
+        values: str = ''
+        petID: str = ''
+        name: str = ''
+        species : str = ''
+        dob: str = ''
+        price: str = ''
         
         file = open('../CSV/Pet.csv', 'r', encoding='utf-8')
         
@@ -103,11 +108,13 @@ def vaccinationTable():
         createTable = '''CREATE TABLE Vaccination (
         vaxID INTEGER NOT NULL,
         petID INTEGER NOT NULL,
-        vaxDate TEXT NOT NULL
+        vaxDate DATE NOT NULL
             CHECK (vaxDate LIKE "____-__-__"),
-        vaxType TEXT NOT NULL,
+        name VARCHAR(30) NOT NULL,
         reaction BOOL DEFAULT FALSE
-            CHECK (reaction IN (0, 1)),
+            CHECK (reaction IN (TRUE, FALSE)),
+        price FLOAT NOT NULL
+            CHECK (price >= 0.0),
         PRIMARY KEY(vaxID),
         FOREIGN KEY(petID) REFERENCES Pet(petID)
         );'''
@@ -118,9 +125,15 @@ def vaccinationTable():
 
     def insertData():
         
-        line = ''
-        data = []
-        values = ''
+        line: str = ''
+        data: list[str] = ['' for _ in range(6)]
+        values: str = ''
+        vaxID: str = ''
+        petID: str = ''
+        vaxDate: str = ''
+        vaxType: str = ''
+        reaction: str = ''
+        price: str = ''
         
         file = open('../CSV/Vaccination.csv', 'r', encoding='utf-8')
         
@@ -141,9 +154,10 @@ def vaccinationTable():
             vaxDate = data[2].strip()
             vaxType = data[3].strip()
             reaction = data[4].strip()
+            price = data[5].strip()
             
             # Create data
-            values = f'({vaxID},{petID},"{vaxDate}","{vaxType}",{reaction})'
+            values = f'({vaxID},{petID},"{vaxDate}","{vaxType}",{reaction},{price})'
                  
             # SQL to insert data
             newData = f'INSERT INTO Vaccination VALUES {values};'
