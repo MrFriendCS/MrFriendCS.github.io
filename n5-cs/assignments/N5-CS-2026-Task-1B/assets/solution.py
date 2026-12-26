@@ -3,13 +3,13 @@
 # Date: 16 Jan 2026
 
 # initialise variables
-snowfall = -1.0
-snowfalls = []
-snowfallTotal = 0.0
-measurementCounter = 0
-dayCounter = 0
-average = 0.0
-lostDays = 0
+snowfall: float = -1.0
+snowfalls: list[float] = []
+snowfallTotal: float = 0.0
+measurementCounter: int = 0
+dayCounter: int = 0
+average: float = 0.0
+lostDays: int = 0
 
 # while snowfall measurement is not 0
 while snowfall != 0:
