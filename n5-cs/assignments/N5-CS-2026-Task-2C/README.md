@@ -1,7 +1,7 @@
 # N5 CS 2026 Task 2 Part C
 
 
-File: [AdventureWorld.db](assets/Diagrams/AdventureWorld.db "Download file")
+File: [AdventureWorld.db](assets/AdventureWorld.db "Download file")
 
 
 ## Introduction
@@ -24,7 +24,7 @@ It will also allow the company to analyse area usage.
 
 An entity relationship diagram of the database is shown below.
 
-![ER Diagram](assets/erd.svg)
+![ER Diagram](assets/Diagrams/erd.svg)
 
 
 **(i)**  Adventure World offers a discount for large birthday parties.
