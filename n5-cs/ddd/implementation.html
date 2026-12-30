@@ -94,7 +94,7 @@
 
             <label>
                 <input type="checkbox">
-                Join: Primary Key to Foreign Key
+                Equi-join: primary key to foreign key
             </label><br>
         </fieldset>
     </form>
@@ -133,7 +133,7 @@
 <h2>Add data</h2>
     <form>
         <fieldset>
-            <legend>INSERT INTO / VALUES</legend>
+            <legend>INSERT INTO</legend>
             
             <label>
                 <input type="checkbox">
@@ -168,17 +168,7 @@
             
             <label>
                 <input type="checkbox">
-                Change one field
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Change multiple fields
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Multiple records
+                Table
             </label><br>
         </fieldset>
     </form>
@@ -186,6 +176,16 @@
     <form>
         <fieldset>
             <legend>SET</legend>
+            
+            <label>
+                <input type="checkbox">
+                Change one record
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Change multiple records
+            </label><br>
             
             <label>
                 <input type="checkbox">
@@ -232,6 +232,17 @@
             
             <label>
                 <input type="checkbox">
+                Table
+            </label><br>
+        </fieldset>
+    </form>
+
+    <form>
+        <fieldset>
+            <legend>DELETE FROM</legend>
+            
+            <label>
+                <input type="checkbox">
                 Single record: single condition (simple)
             </label><br>
 
@@ -248,27 +259,6 @@
             <label>
                 <input type="checkbox">
                 Multiple records: multiple conditions (complex)
-            </label><br>
-        </fieldset>
-    </form>
-
-    <form>
-        <fieldset>
-            <legend>WHERE</legend>
-
-            <label>
-                <input type="checkbox">
-                Filter: simple
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Filter: complex (AND)
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Filter: complex (OR)
             </label><br>
         </fieldset>
     </form>
