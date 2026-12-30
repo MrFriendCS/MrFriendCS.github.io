@@ -33,34 +33,66 @@
 <div class="row">
   <div class="column">
 
-<h2>Data</h2>
+<h2>Data types</h2>
     <form>
         <fieldset>
             <!--legend></legend-->
             
             <label>
                 <input type="checkbox">
-                Assignment: =
+                Integer: int
             </label><br>
             
             <label>
                 <input type="checkbox">
-                Variable
+                Real: float
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Array: [ ]
+                Character: str
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Exponentiation: **
+                String: str
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Boolean: bool
             </label><br>
         </fieldset>
     </form>
 
-<h2>Strings</h2>
+<h2>Variables and arrays</h2>
+    <form>
+        <fieldset>
+            <!--legend></legend-->
+            
+            <label>
+                <input type="checkbox">
+                Initialise a variable
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Initialise an array: [ ]
+            </label><br>
+            
+            <label>
+                <input type="checkbox">
+                Assign value(s): =
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Access an element: array[index]
+            </label><br>
+        </fieldset>
+    </form>
+
+<h2>Input and conversion</h2>
     <form>
         <fieldset>
             <!--legend></legend-->
@@ -77,7 +109,7 @@
 
             <label>
                 <input type="checkbox">
-                String to floating point: float()
+                String to real: float()
             </label><br>
 
             <label>
@@ -95,12 +127,12 @@
 
             <label>
                 <input type="checkbox">
-                String: " " + " "
+                String: "Hello" + " " + "world"
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Array: [ ] + [ ]
+                Array: [1, 4, 9, 16] + [25]
             </label><br>
         </fieldset>
     </form>
@@ -112,20 +144,28 @@
             
             <label>
                 <input type="checkbox">
-                Simple
+                One-way: if
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Complex
+                Two-way: if / else
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Nested if / elif
+                Multi-way: if / elif / else
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Nested: if inside another if or else
             </label><br>
         </fieldset>
     </form>
+
+  </div>
+  <div class="column">
 
 <h2>Logical operators</h2>
     <form>
@@ -134,28 +174,25 @@
 
             <label>
                 <input type="checkbox">
-                And
+                and
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Or
+                or
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Not
+                not
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Mixture
+                Brackets to group conditions: ( )
             </label><br>
         </fieldset>
     </form>
-
-  </div>
-  <div class="column">
 
 <h2>Loops</h2>
     <form>
@@ -171,6 +208,11 @@
                 <input type="checkbox">
                 Conditional: while
             </label><br>
+
+            <label>
+                <input type="checkbox">
+                Nested: a loop inside another loop
+            </label><br>
         </fieldset>
     </form>
 
@@ -181,27 +223,27 @@
             
             <label>
                 <input type="checkbox">
-                Random: random.randint(x, y)
+                Random integer: random.randint(lower, upper)
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Round (z dp): round(x.y, z)
+                Round to real: round(value, places)
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Round (0 dp): round(x.y)
+                Round to integer: round(value)
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Length: len(string)
+                Length of a string: len(string)
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Length: len(array)
+                Length of an array: len(array)
             </label><br>
         </fieldset>
     </form>
@@ -213,32 +255,57 @@
             
             <label>
                 <input type="checkbox">
-                Input validation: numerical
+                Numerical validation: minimum value
             </label><br>
-			
-			<label>
+            
+            <label>
                 <input type="checkbox">
-                Input validation: text
+                Numerical validation: maximum value
+            </label><br>
+            
+            <label>
+                <input type="checkbox">
+                Numerical validation: range
+            </label><br>
+            
+            <label>
+                <input type="checkbox">
+                Text validation: permitted values
+            </label><br>
+            
+            <label>
+                <input type="checkbox">
+                Text validation: length
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Running total: numerical
+                Running total: add a value each time
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Running total: text
+                Counter: add one each time
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Traversing a 1-D array: data in
+                Build a string using concatenation
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Traversing a 1-D array: data out
+                Traversing a 1-D array: store data
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Traversing a 1-D array: process data
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Traversing a 1-D array: display data
             </label><br>
         </fieldset>
     </form>
