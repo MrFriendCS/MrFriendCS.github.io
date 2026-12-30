@@ -24,6 +24,11 @@
             display: table;
             clear: both;
         }
+        
+        label:has(input:checked) {
+            background-color: #d9f2d9;
+            font-weight: bold;
+        }
 </style>
 </head>
 
@@ -87,7 +92,7 @@
 
             <label>
                 <input type="checkbox">
-                Access an element: array[index]
+                Access an array element: array[index]
             </label><br>
         </fieldset>
     </form>
@@ -132,7 +137,7 @@
 
             <label>
                 <input type="checkbox">
-                Array: [1, 4, 9, 16] + [25]
+                Array: values + [value]
             </label><br>
         </fieldset>
     </form>
@@ -201,12 +206,12 @@
             
             <label>
                 <input type="checkbox">
-                Fixed: for
+                Fixed loop: for
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Conditional: while
+                Conditional loop: while
             </label><br>
 
             <label>
@@ -228,7 +233,7 @@
 
             <label>
                 <input type="checkbox">
-                Round to real: round(value, places)
+                Round: round(value, places)
             </label><br>
 
             <label>
@@ -255,17 +260,17 @@
             
             <label>
                 <input type="checkbox">
-                Numerical validation: minimum value
+                Numerical validation: minimum only
             </label><br>
             
             <label>
                 <input type="checkbox">
-                Numerical validation: maximum value
+                Numerical validation: maximum only
             </label><br>
             
             <label>
                 <input type="checkbox">
-                Numerical validation: range
+                Numerical validation: range (min and max)
             </label><br>
             
             <label>
