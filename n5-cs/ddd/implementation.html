@@ -41,19 +41,34 @@
 
 <h2>Display data</h2>
 
-<h3>Single table</h3>
     <form>
         <fieldset>
-            <legend>SELECT / FROM</legend>
+            <legend>SELECT</legend>
             
             <label>
                 <input type="checkbox">
-                All fields from a table
+                All fields: *
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Some fields from a table
+                Selected fields
+            </label><br>
+        </fieldset>
+    </form>
+    
+    <form>
+        <fieldset>
+            <legend>FROM</legend>
+            
+            <label>
+                <input type="checkbox">
+                Single table
+            </label><br>
+            
+            <label>
+                <input type="checkbox">
+                Multiple tables
             </label><br>
         </fieldset>
     </form>
@@ -76,6 +91,11 @@
                 <input type="checkbox">
                 Filter results: complex (OR)
             </label><br>
+
+            <label>
+                <input type="checkbox">
+                Join: Primary Key to Foreign Key
+            </label><br>
         </fieldset>
     </form>
 
@@ -95,7 +115,7 @@
 
             <label>
                 <input type="checkbox">
-                Undisplayed field
+                Undisplayed field(s)
             </label><br>
 
             <label>
@@ -110,68 +130,6 @@
         </fieldset>
     </form>
 
-<h3>Two tables: Equi-join</h3>
-    <form>
-        <fieldset>
-            <legend>SELECT / FROM</legend>
-            
-            <label>
-                <input type="checkbox">
-                All fields from two tables
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Selected fields from two tables
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Fields from only one table
-            </label><br>
-        </fieldset>
-    </form>
-
-    <form>
-        <fieldset>
-            <legend>WHERE</legend>
-
-            <label>
-                <input type="checkbox">
-                Filter results: single condition (simple)
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Filter results: multiple condition (complex)
-            </label><br>
-        </fieldset>
-    </form>
-
-    <form>
-        <fieldset>
-            <legend>ORDER BY</legend>
-
-            <label>
-                <input type="checkbox">
-                Field from one table
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Fields from two tables
-            </label><br>
-
-            <label>
-                <input type="checkbox">
-                Undisplayed fields
-            </label><br>
-        </fieldset>
-    </form>
-
-  </div>
-  <div class="column">
-
 <h2>Add data</h2>
     <form>
         <fieldset>
@@ -179,20 +137,55 @@
             
             <label>
                 <input type="checkbox">
-                Single record – all fields
+                Table
+            </label><br>
+        </fieldset>
+    </form>
+    
+    <form>
+        <fieldset>
+            <legend>VALUES</legend>
+            
+            <label>
+                <input type="checkbox">
+                All fields
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Single record – some fields
+                Some fields
             </label><br>
         </fieldset>
     </form>
 
+  </div>
+  <div class="column">
+
 <h2>Change data</h2>
     <form>
         <fieldset>
-            <legend>UPDATE / SET</legend>
+            <legend>UPDATE</legend>
+            
+            <label>
+                <input type="checkbox">
+                Change one field
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Change multiple fields
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Multiple records
+            </label><br>
+        </fieldset>
+    </form>
+    
+    <form>
+        <fieldset>
+            <legend>SET</legend>
             
             <label>
                 <input type="checkbox">
@@ -211,6 +204,27 @@
         </fieldset>
     </form>
 
+    <form>
+        <fieldset>
+            <legend>WHERE</legend>
+
+            <label>
+                <input type="checkbox">
+                Filter: simple
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Filter: complex (AND)
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Filter: complex (OR)
+            </label><br>
+        </fieldset>
+    </form>
+
 <h2>Remove data</h2>
     <form>
         <fieldset>
@@ -218,22 +232,43 @@
             
             <label>
                 <input type="checkbox">
-                Single record: single condition
+                Single record: single condition (simple)
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Single record: multiple conditions
+                Single record: multiple conditions (complex)
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Multiple records: single condition
+                Multiple records: single condition (simple)
             </label><br>
 
             <label>
                 <input type="checkbox">
-                Multiple records: complex conditions
+                Multiple records: multiple conditions (complex)
+            </label><br>
+        </fieldset>
+    </form>
+
+    <form>
+        <fieldset>
+            <legend>WHERE</legend>
+
+            <label>
+                <input type="checkbox">
+                Filter: simple
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Filter: complex (AND)
+            </label><br>
+
+            <label>
+                <input type="checkbox">
+                Filter: complex (OR)
             </label><br>
         </fieldset>
     </form>
@@ -260,7 +295,7 @@
 
             <label>
                 <input type="checkbox">
-                Add validation: restricted choice
+                Add validation: Restricted choice
             </label><br>
 
             <label>
